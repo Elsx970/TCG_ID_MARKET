@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#141c23",
+                    "outline-variant": "#3b494c",
+                    "on-secondary-container": "#725f00",
+                    "on-background": "#dbe3ed",
+                    "on-secondary-fixed": "#221b00",
+                    "on-error-container": "#ffdad6",
+                    "inverse-surface": "#dbe3ed",
+                    "primary": "#c3f5ff",
+                    "primary-fixed": "#9cf0ff",
+                    "on-surface": "#dbe3ed",
+                    "on-secondary-fixed-variant": "#544600",
+                    "surface-container-high": "#232b32",
+                    "on-tertiary-container": "#8236a0",
+                    "background": "#0c141b",
+                    "tertiary-fixed-dim": "#edb1ff",
+                    "on-tertiary-fixed-variant": "#6e208c",
+                    "error": "#ffb4ab",
+                    "surface-container": "#182028",
+                    "on-primary-container": "#00626e",
+                    "surface-bright": "#323a42",
+                    "inverse-on-surface": "#293139",
+                    "on-primary": "#00363d",
+                    "secondary": "#fff9ef",
+                    "primary-container": "#00e5ff",
+                    "surface-variant": "#2e363d",
+                    "on-tertiary": "#520070",
+                    "surface": "#0c141b",
+                    "primary-fixed-dim": "#00daf3",
+                    "surface-tint": "#00daf3",
+                    "secondary-container": "#ffdb3c",
+                    "on-primary-fixed": "#001f24",
+                    "on-tertiary-fixed": "#320046",
+                    "secondary-fixed-dim": "#e9c400",
+                    "secondary-fixed": "#ffe16d",
+                    "tertiary-fixed": "#f9d8ff",
+                    "surface-container-highest": "#2e363d",
+                    "on-error": "#690005",
+                    "surface-container-lowest": "#070f16",
+                    "on-primary-fixed-variant": "#004f58",
+                    "inverse-primary": "#006875",
+                    "outline": "#849396",
+                    "surface-dim": "#0c141b",
+                    "tertiary": "#fde5ff",
+                    "on-surface-variant": "#bac9cc",
+                    "error-container": "#93000a",
+                    "tertiary-container": "#f1bfff",
+                    "on-secondary": "#3a3000"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-effect {
+        background: rgba(46, 54, 61, 0.6);
+        backdrop-filter: blur(20px);
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #0c141b;
+        color: #dbe3ed;
+      }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-[#0c141b]/80 backdrop-blur-xl border-none shadow-2xl shadow-[#00e5ff]/5">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-[1920px] mx-auto">
+<div class="text-xl font-black tracking-tighter text-[#c3f5ff] uppercase font-headline">The Collector's Ledger</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-slate-400 font-medium hover:text-white transition-colors" href="#">Marketplace</a>
+<a class="text-slate-400 font-medium hover:text-white transition-colors" href="#">Portofolio</a>
+<a class="text-slate-400 font-medium hover:text-white transition-colors" href="#">Komunitas</a>
+</div>
+<div class="flex items-center space-x-4">
+<button class="p-2 text-on-surface-variant hover:bg-white/5 transition-all rounded-full">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-white/5 transition-all rounded-full">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-white/5 transition-all rounded-full relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary-container rounded-full"></span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-primary overflow-hidden">
+<img alt="Collector Profile Avatar" class="w-full h-full object-cover" data-alt="Professional collector portrait with sharp lighting and clean modern aesthetic background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtY3aiu-geX1KA930Q5uf7FyUD96p0WiWNh9Rfh6vSfSx4QZm-dUleglE4JWJW2cSiMTgNMU7KYoEaWIaXA3nIwVCrfZHeUNgyYEiNdM8Jg6rGsAE34wU81hquzLWXAni0xh9DG65qIxTwnt64yqFu31iHkGHGzFIuheum5A-1VK-mKcx1R0t66aOZT2O2h4QMFekiR5fcXSvhFpGfrvQSUiMhemij26cupHJvfcOE-UH2Nj6qiwiQQrEFMg6Oyz0kplarRxxpy-sp"/>
+</div>
+</div>
+</div>
+</nav>
+<!-- Side Navigation (Visible on Large Screens) -->
+<aside class="h-screen w-64 fixed left-0 top-0 hidden lg:flex flex-col bg-[#0c141b] shadow-[10px_0_30px_rgba(0,0,0,0.5)] pt-20 z-40">
+<div class="px-6 mb-8">
+<div class="text-lg font-bold text-[#c3f5ff] font-headline">The Vault</div>
+<div class="text-xs text-slate-500">Elite Collector Status</div>
+</div>
+<nav class="flex flex-col space-y-2 flex-grow">
+<a class="bg-gradient-to-r from-[#00e5ff]/20 to-transparent text-[#00e5ff] border-l-4 border-[#00e5ff] px-4 py-3 ml-2 rounded-l-lg flex items-center gap-3" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">storefront</span>
+<span class="font-semibold text-sm">Marketplace</span>
+</a>
+<a class="text-slate-500 px-6 py-3 hover:text-slate-200 hover:bg-white/5 transition-all flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">database</span>
+<span class="font-semibold text-sm">My Collection</span>
+</a>
+<a class="text-slate-500 px-6 py-3 hover:text-slate-200 hover:bg-white/5 transition-all flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">package_2</span>
+<span class="font-semibold text-sm">Orders</span>
+</a>
+<a class="text-slate-500 px-6 py-3 hover:text-slate-200 hover:bg-white/5 transition-all flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-semibold text-sm">Price Trends</span>
+</a>
+<a class="text-slate-500 px-6 py-3 hover:text-slate-200 hover:bg-white/5 transition-all flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-semibold text-sm">Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-4 flex flex-col gap-2">
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined">add</span>
+                Add New Asset
+            </button>
+<div class="h-px bg-outline-variant/30 my-2"></div>
+<a class="text-slate-500 px-6 py-3 hover:text-slate-200 hover:bg-white/5 transition-all flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-semibold text-sm text-slate-500">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-64 pt-24 pb-12 px-4 md:px-8 max-w-[1600px] mx-auto">
+<!-- Breadcrumb & Back -->
+<div class="mb-8 flex items-center gap-4">
+<button class="bg-surface-container-high p-2 rounded-full hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<nav class="flex text-sm font-medium">
+<span class="text-slate-500">Marketplace</span>
+<span class="mx-2 text-slate-600">/</span>
+<span class="text-slate-500">Pokémon TCG</span>
+<span class="mx-2 text-slate-600">/</span>
+<span class="text-primary">Charizard VMAX (Shiny Vault)</span>
+</nav>
+</div>
+<!-- Product Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left: Image Gallery (Col 7) -->
+<div class="lg:col-span-7 space-y-4">
+<div class="bg-surface-container rounded-2xl overflow-hidden aspect-[4/5] relative group">
+<img alt="Charizard VMAX High Res" class="w-full h-full object-contain p-8" data-alt="Ultra high-definition close-up of a rare holographic Pokémon card with intricate rainbow reflections and sharp edges" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr4MuzaJZY9NfAqJ9rzG2AwXTKpFLzBOYFo-bUSRniLu7Byao6WkC2zs5RL_Y0WL177bPaCzz6yX5Yo7IQ8b0leLsMm0AjFPaX1ZmZarvRY78RXyKd_d07z6YRVyjHNR1Pv5nAIh0ZF3tBBwZEGZekeRWdrgcghCF1ZWlZITqhmsgh36BDp4zcflzh9Zn3ZTb_A_Can4AQV3y3u5_dmtXezQaEo6jSp4ENaLh_MGfLBCIqOUHmstclxLjKZ7lLFQq-PzBm8pX0CPy6"/>
+<div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="w-2 h-2 rounded-full bg-surface-variant"></span>
+<span class="w-2 h-2 rounded-full bg-surface-variant"></span>
+</div>
+<button class="absolute top-6 right-6 p-3 bg-surface-container-highest/60 backdrop-blur rounded-full text-white hover:bg-primary-container hover:text-on-primary-container transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">zoom_in</span>
+</button>
+</div>
+<!-- Thumbnails -->
+<div class="grid grid-cols-4 gap-4">
+<div class="bg-surface-container aspect-square rounded-xl border-2 border-primary overflow-hidden p-2">
+<img alt="Thumb 1" class="w-full h-full object-contain" data-alt="Angled shot of a holographic trading card showcasing the depth and shimmer of the surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-O85vLJ5QdLf1aiW8AejqUnc67MwcVJb0ztYXoOgHgE3LOnKZNkNVWX7ZSkdBsWkeUbFYpV2DSIE2TUXnW4Ijxz5nw7_-hq2cGlDRy5RhWWa82dpvd2QaLuI4sQHKWWHVJHXV8DCnDwehVmvXlUUexI6S2Xs0K6M795tIenNyRJ4UyEutt82f2wPTTHGyMKM74S7PHVfP2D5PEDgSxt4tz6DuxZdSrjFF9sa3TMlfXkH4BWN73E2o2PcDqB5mxgXNjqf-Bdb3_6t6"/>
+</div>
+<div class="bg-surface-container aspect-square rounded-xl overflow-hidden p-2 hover:bg-surface-container-high transition-colors cursor-pointer">
+<img alt="Thumb 2" class="w-full h-full object-contain" data-alt="Macro photo of the back of a premium trading card showing texture and logo details" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnQanq64Fjku9tFwg2A9Jx8TDw2hPBWQ4GU-C0PeNPYzpbyfv-fO2UVBzeWgVCv19rw3CXxMidVivtd1xvnh3by0z6HodhSVEUbMVVRIAfVRi-ghGkIRX5dulIvyyLOJB41yQsqk00YTk9Lq381tPGBv2Ve1p2MQj6wWacdCIFB-FUCfnZyLB2kk2pZW5InziTJBunZ4QIJEkO8vhU41CFtfs_AyMV5iB83GGKmiuS_VfxpbYdl34-08sznq-58ej_J-5jrR92yZew"/>
+</div>
+<div class="bg-surface-container aspect-square rounded-xl overflow-hidden p-2 hover:bg-surface-container-high transition-colors cursor-pointer">
+<img alt="Thumb 3" class="w-full h-full object-contain" data-alt="Side profile of a trading card in a thick magnetic display case emphasizing its mint condition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI2jAnt7NCwmM2_iASDjSsSoSBU4-uF0FrrMXLJtIyoBfZKt55g6LOzSD296CCg6Nfk2h_eGAZCv-INy6qrpXzaUwY0NOdNlXz1eh00-P1Brgmy4Wym9Sjo8g7TzHEEYug6JtqAfSTUgThdUxFrZms8pEsZwH1R2ocr1xnjVvEwDuq9TrzKWWZJ663y6oCHzmMj5Onf0-lBXazsHHd9D8Hp0dN2610z56weX_53qKl1vozNaeR419DOfIsPxv-cZDD4Gqhw7mK2DnV"/>
+</div>
+<div class="bg-surface-container aspect-square rounded-xl overflow-hidden flex items-center justify-center relative hover:bg-surface-container-high cursor-pointer">
+<img alt="Thumb 4" class="w-full h-full object-contain opacity-40" data-alt="Blurred card edge detail showing professional PSA grading label and verification number" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARz8pCidMZUdGxDUFRNjxVYXu1zpwZ_GEfhqtmYsUEb8sIFPUwOMnYp-repclpYGwvy9XmrIh0fIDvKETO4DMyxWSU_n1_Ocu9N_dWZYNMd6t0azAfTMt1AU9AC8eEa7GcOOxD1mkLYR1ZY78b5w4PtWEgS7XmXaLMvGPDjjSzn7CSEJVmUeudI6qGt8BdXzzxmr2DPQGEm-JLhvObztcl0k981YL5ldOXw-X8bKoU8aSyroeBIsh-JEpZc4rpNxrWFNIAyt0mpnJt"/>
+<span class="absolute text-on-surface font-bold text-sm">+2 Video</span>
+</div>
+</div>
+</div>
+<!-- Right: Details & Actions (Col 5) -->
+<div class="lg:col-span-5 space-y-6">
+<!-- Title & Tags -->
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold uppercase rounded-full tracking-widest">GEM MINT 10</span>
+<span class="px-3 py-1 bg-surface-container-highest text-slate-400 text-[10px] font-bold uppercase rounded-full tracking-widest">SHINY VAULT #SV107</span>
+</div>
+<h1 class="text-4xl font-black tracking-tight font-headline">Charizard VMAX</h1>
+<p class="text-slate-400 font-medium">Darkness Ablaze - International Edition</p>
+</div>
+<!-- Price Section -->
+<div class="bg-surface-container-low p-6 rounded-2xl space-y-4 shadow-xl">
+<div class="flex justify-between items-end">
+<div>
+<div class="text-xs text-slate-500 font-bold uppercase tracking-widest mb-1">Harga Penjual</div>
+<div class="text-3xl font-black text-primary">Rp 12.500.000</div>
+</div>
+<div class="text-right">
+<div class="text-xs text-slate-500 font-bold uppercase tracking-widest mb-1">Market Price</div>
+<div class="text-lg font-bold text-slate-300">Rp 11.850.000</div>
+<div class="text-xs text-on-primary-container flex items-center justify-end gap-1 font-bold">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +5.4%
+                            </div>
+</div>
+</div>
+<div class="h-px bg-outline-variant/20"></div>
+<!-- Actions -->
+<div class="flex flex-col gap-3">
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-black py-4 rounded-xl text-lg active:scale-95 transition-all shadow-[0_0_20px_rgba(0,229,255,0.3)]">
+                            Beli Sekarang
+                        </button>
+<button class="w-full border-2 border-primary text-primary font-black py-4 rounded-xl text-lg hover:bg-primary/5 active:scale-95 transition-all">
+                            Tawar Harga
+                        </button>
+</div>
+</div>
+<!-- Seller Info -->
+<div class="bg-surface-container p-6 rounded-2xl flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="Seller" class="w-full h-full object-cover" data-alt="Portrait of an experienced male card dealer in a sophisticated studio lighting environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRHlVYmnDCZl8u5kasc3SpUxFQNRWsMQl1EYOS3WuzYhqyJ8Q7h4v255OC6r1NeM9h5UlgEFERQwJvzwVyfZdKOY6efT8RymmxsrRaNNuUuP7B_87dKLVR7kTjghsVx3oq1Q7ICVuVpdu71Ebs7XCEq70JOvtHMVXoRGE3JV3qQbbzQuB519uiETdRhH_w2iujfi--vJHyXtNIXCuzI2LkvMxk5BQz2WvrWXuzvHSIvXLo0Ziv_-3VQLV5OWwTzdFv2JnbdsFpDNMJ"/>
+</div>
+<div>
+<div class="font-bold text-on-surface">The Card Father</div>
+<div class="flex items-center gap-1 text-xs text-slate-500">
+<span class="material-symbols-outlined text-[14px] text-secondary-fixed-dim" style="font-variation-settings: 'FILL' 1;">stars</span>
+                                4.9 (240+ Sales)
+                            </div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-xs text-slate-500 font-bold uppercase tracking-widest">Respon</div>
+<div class="text-sm font-bold text-primary">~15 Menit</div>
+</div>
+</div>
+<!-- Live Negotiation / Bid History Section -->
+<div class="bg-surface-container-highest rounded-2xl overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant/20 flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
+</span>
+<span class="text-xs font-black uppercase tracking-widest">Negosiasi Live</span>
+</div>
+<span class="text-[10px] bg-white/5 px-2 py-1 rounded text-slate-400">4 Penawar Aktif</span>
+</div>
+<div class="p-6 space-y-4 max-h-[300px] overflow-y-auto">
+<!-- Bid Item -->
+<div class="flex justify-between items-center group">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-[10px] font-bold">K.S</div>
+<div>
+<div class="text-xs font-bold text-on-surface">Kevin Santoso</div>
+<div class="text-[10px] text-slate-500">2 menit yang lalu</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-sm font-black text-secondary-fixed-dim">Rp 12.100.000</div>
+<div class="text-[10px] text-error font-bold italic">Ditolak</div>
+</div>
+</div>
+<!-- Bid Item -->
+<div class="flex justify-between items-center group">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-[10px] font-bold">B.A</div>
+<div>
+<div class="text-xs font-bold text-on-surface">Budi Aris</div>
+<div class="text-[10px] text-slate-500">1 jam yang lalu</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-sm font-black text-on-surface">Rp 11.900.000</div>
+<div class="text-[10px] text-error font-bold italic">Ditolak</div>
+</div>
+</div>
+<!-- Bid Item -->
+<div class="flex justify-between items-center p-3 bg-primary/5 border border-primary/20 rounded-xl">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-[10px] font-bold text-primary">T.V</div>
+<div>
+<div class="text-xs font-bold text-primary">The Vault (System)</div>
+<div class="text-[10px] text-primary/60">Estimasi Tawaran Ideal</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-sm font-black text-primary">Rp 12.250.000</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Price Comparison Section (Full Width Below) -->
+<section class="mt-12">
+<h2 class="text-2xl font-black font-headline mb-6">Perbandingan Kondisi &amp; Harga</h2>
+<div class="overflow-x-auto rounded-2xl bg-surface-container border border-outline-variant/10">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-high">
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-slate-400">Kondisi</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-slate-400">Grading Agency</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-slate-400">Skor</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-slate-400">Rata-rata Harga</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-slate-400">Ketersediaan</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="px-6 py-6 font-bold text-on-surface">Gem Mint</td>
+<td class="px-6 py-6 text-slate-300">PSA</td>
+<td class="px-6 py-6"><span class="px-3 py-1 bg-primary/10 text-primary rounded-lg font-black">10</span></td>
+<td class="px-6 py-6 font-black text-primary">Rp 12.800.000</td>
+<td class="px-6 py-6"><span class="text-xs font-bold text-secondary-fixed-dim">Sangat Langka</span></td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors group bg-primary/5">
+<td class="px-6 py-6 font-bold text-on-surface flex items-center gap-2">
+                                Mint <span class="text-[10px] bg-primary text-on-primary px-1 rounded">ITEM INI</span>
+</td>
+<td class="px-6 py-6 text-slate-300">BGS</td>
+<td class="px-6 py-6"><span class="px-3 py-1 bg-primary/10 text-primary rounded-lg font-black">9.5</span></td>
+<td class="px-6 py-6 font-black text-primary">Rp 11.500.000</td>
+<td class="px-6 py-6"><span class="text-xs font-bold text-on-surface">12 Terdaftar</span></td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="px-6 py-6 font-bold text-on-surface">Near Mint</td>
+<td class="px-6 py-6 text-slate-300">Ungraded</td>
+<td class="px-6 py-6 text-slate-500">-</td>
+<td class="px-6 py-6 font-black text-primary">Rp 8.200.000</td>
+<td class="px-6 py-6"><span class="text-xs font-bold text-on-surface">Umum</span></td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="px-6 py-6 font-bold text-on-surface">Excellent</td>
+<td class="px-6 py-6 text-slate-300">Ungraded</td>
+<td class="px-6 py-6 text-slate-500">-</td>
+<td class="px-6 py-6 font-black text-primary">Rp 6.500.000</td>
+<td class="px-6 py-6"><span class="text-xs font-bold text-on-surface">Melimpah</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- More Assets Like This -->
+<section class="mt-12">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-2xl font-black font-headline">Aset Serupa Lainnya</h2>
+<button class="text-primary text-sm font-bold flex items-center gap-2">
+                    Lihat Semua <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-6">
+<!-- Card 1 -->
+<div class="bg-surface-container rounded-2xl p-4 space-y-4 hover:translate-y-[-4px] transition-all cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container-low rounded-xl overflow-hidden p-4">
+<img alt="Similar 1" class="w-full h-full object-contain" data-alt="Modern Japanese trading card with colorful abstract patterns and dynamic character artwork" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoau4Pdmz_UyY6p_sk5cCBj6L1Yhv1Eb6ef8AwP2b4ZEHIRb-Djll9pPBdWePOMlOSX6ZhaTPhwFY8X3nwPYiJvOm5tXyV69MHLn5ffPh-ZtG2dtI_oacfTY7qnVPTwjUnrMkBYkltzgdxm9D4mRP3v-jJ74rR5ytzIaqdoaUaSogD0Ip2xkk8u6YnCHxhNc8UiiPO5zJHth0eIpeMAqVVtdrksW2znSU1hMRuLyZ7fLIQs-aOslEMkMMPlGzJpjWdEbVJs7yCkpoY"/>
+</div>
+<div>
+<div class="text-xs text-slate-500 font-bold uppercase">Shadowless Base Set</div>
+<div class="font-bold text-on-surface truncate">Mewtwo GX - Full Art</div>
+<div class="text-primary font-black mt-2">Rp 4.200.000</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container rounded-2xl p-4 space-y-4 hover:translate-y-[-4px] transition-all cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container-low rounded-xl overflow-hidden p-4">
+<img alt="Similar 2" class="w-full h-full object-contain" data-alt="Rare vintage trading card with gold borders and classic illustration style under studio lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuE4AvwFDQckj7mZ37QQtR7g5zVg8X6B_LyaLIuzwfMC1zKye9O0vqdDB3_F0BcPi2BKBrji93rP_sWHLO_qFjWgVSYkbAs_LKza4rICCn_kNHrDT0ZZy2pSVh_I9CmWvnmv-WHDnNuK6SWOzEkFTj3Q_LPvMdK1iX6Y-iU0TEsXUPgHxDkKdpW2q04fw0IBwpNUlZw94TSPTbCxSLpmDG6lDnVVBinfdaOUZD-YxluXELnhzMNRKDZg8mM9yboBYv6Lvc_BNFKNIN"/>
+</div>
+<div>
+<div class="text-xs text-slate-500 font-bold uppercase">Silver Tempest</div>
+<div class="font-bold text-on-surface truncate">Lugia V - Alternate Art</div>
+<div class="text-primary font-black mt-2">Rp 7.800.000</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container rounded-2xl p-4 space-y-4 hover:translate-y-[-4px] transition-all cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container-low rounded-xl overflow-hidden p-4">
+<img alt="Similar 3" class="w-full h-full object-contain" data-alt="Premium sealed trading card pack with glossy finish and vibrant colors on a dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJPRX_9emtin7etUYbXzSzj31wQkLSNVmX5aMmUVAklu6QQLu4YQ-gDvdjpaQ0g2ahezA-JIyOPYM9CcqbFtYix5GDzTDf4jQ6nzrCIlFPL6ZgUiBnkC6KmujmR7bhv8G01O-PvQzTQGntPW2eNXneR0sZ8eHbQBY2FuSxkqAxgGyWRb9uHfhZelHIUS9QnkAI7oAGiG-HfVr4JP_cUkGlF6kX_HZBW1BXuJxLIaikL9czQkB9XLb_EdVjuA4ZnCFzmFbJQ514DfU2"/>
+</div>
+<div>
+<div class="text-xs text-slate-500 font-bold uppercase">Evolving Skies</div>
+<div class="font-bold text-on-surface truncate">Rayquaza VMAX</div>
+<div class="text-primary font-black mt-2">Rp 9.100.000</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container rounded-2xl p-4 space-y-4 hover:translate-y-[-4px] transition-all cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container-low rounded-xl overflow-hidden p-4">
+<img alt="Similar 4" class="w-full h-full object-contain" data-alt="Close up of a rainbow rare trading card with prismatic holographic effect and detailed line work" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVZ4z1wy6PF9HNOeT5RLmnaKfhu5ImXSGdCROnFlnEWtnWuRpDkoWcYdcmpjqqiGOPlJxH0VAhONrn52S4ntmx1d9lCKJXvOdBqcUjJ1KvHRzYgDdbIGXlVg6L2qDyNFYFh0OId8W5NILwgbMivPOsMH0CgtatGTDbMxN7yu1UgeRyCQPBnwY_yqXEZrm3wzhm-ZaVXTkSdyeY5zgDQWv9im2HrWpa_JdRAtHO6tOmegfZU9FJozntHEuGMc3ccjJmu90rmhBa8BA4"/>
+</div>
+<div>
+<div class="text-xs text-slate-500 font-bold uppercase">Crown Zenith</div>
+<div class="font-bold text-on-surface truncate">Giratina VSTAR</div>
+<div class="text-primary font-black mt-2">Rp 5.400.000</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Bar for Mobile -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 bg-surface-container-high border-t border-outline-variant/20 px-6 py-4 flex items-center justify-between z-50">
+<div class="flex flex-col">
+<span class="text-xs text-slate-500 font-bold">Harga</span>
+<span class="font-black text-primary">Rp 12.500.000</span>
+</div>
+<button class="bg-primary text-on-primary font-black px-6 py-3 rounded-xl shadow-lg active:scale-95 transition-all">
+            Beli Sekarang
+        </button>
+</div>
+</body></html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#dbe3ed",
+                        "secondary": "#fff9ef",
+                        "tertiary-container": "#f1bfff",
+                        "background": "#0c141b",
+                        "secondary-fixed": "#ffe16d",
+                        "surface-container-lowest": "#070f16",
+                        "inverse-primary": "#006875",
+                        "surface-container-low": "#141c23",
+                        "primary-fixed": "#9cf0ff",
+                        "surface-container-high": "#232b32",
+                        "primary-fixed-dim": "#00daf3",
+                        "on-secondary-fixed": "#221b00",
+                        "error-container": "#93000a",
+                        "outline": "#849396",
+                        "tertiary-fixed-dim": "#edb1ff",
+                        "surface-tint": "#00daf3",
+                        "inverse-on-surface": "#293139",
+                        "primary": "#c3f5ff",
+                        "on-primary-container": "#00626e",
+                        "outline-variant": "#3b494c",
+                        "on-secondary-container": "#725f00",
+                        "on-secondary": "#3a3000",
+                        "surface-variant": "#2e363d",
+                        "on-background": "#dbe3ed",
+                        "tertiary": "#fde5ff",
+                        "surface-dim": "#0c141b",
+                        "on-secondary-fixed-variant": "#544600",
+                        "on-surface-variant": "#bac9cc",
+                        "surface-container": "#182028",
+                        "tertiary-fixed": "#f9d8ff",
+                        "on-primary-fixed": "#001f24",
+                        "primary-container": "#00e5ff",
+                        "on-primary": "#00363d",
+                        "secondary-fixed-dim": "#e9c400",
+                        "on-tertiary-container": "#8236a0",
+                        "on-tertiary-fixed": "#320046",
+                        "on-error": "#690005",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-highest": "#2e363d",
+                        "on-surface": "#dbe3ed",
+                        "on-tertiary-fixed-variant": "#6e208c",
+                        "error": "#ffb4ab",
+                        "secondary-container": "#ffdb3c",
+                        "surface-bright": "#323a42",
+                        "on-primary-fixed-variant": "#004f58",
+                        "surface": "#0c141b",
+                        "on-tertiary": "#520070"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #3b494c; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Top Navigation Bar -->
+<nav class="bg-[#0c141b]/60 backdrop-blur-xl text-[#00e5ff] font-['Inter'] antialiased tracking-tight shadow-2xl shadow-cyan-900/10 flex justify-between items-center px-8 h-20 w-full fixed top-0 border-b border-white/5 z-50">
+<div class="text-xl font-bold tracking-tighter text-[#c3f5ff] uppercase">The Collector’s Ledger</div>
+<div class="flex-1 max-w-xl px-12">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl pl-12 pr-4 py-2 focus:ring-1 focus:ring-primary-container text-sm" placeholder="Cari percakapan atau pembeli..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-slate-400 hover:text-[#c3f5ff] transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="text-slate-400 hover:text-[#c3f5ff] transition-colors"><span class="material-symbols-outlined">settings</span></button>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-primary/20">
+<img alt="Seller Profile Avatar" data-alt="Professional seller portrait with neutral background and sharp studio lighting, modern tech entrepreneur aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCytN4hUvXO3pG4mjqZZyutT4uG4VpGfZRKOz2Vg4Filr2oeZxExLDsxRaEMQIdgYuYl1AfEPIPguzMJcDgYS6zRXqF_eaVCZXLolKyH8tkV4uiHXOjIxlgIjPUK68VCNA8pvAQVjWdSzU44VYHHB6DTC8xJwZgfPTiH6N2he6lPPMs1AUQ-pwL20A235wCbqiU4L4g-lsQbBv9vDhEISviM2saW-8b1nwUg4sWGP_TsorvOM6e2CdJtSqdQbNfTHM1uXtic6tYQZXo"/>
+</div>
+</div>
+</nav>
+<!-- Sidebar Navigation (Desktop) -->
+<aside class="hidden md:flex flex-col h-screen w-64 bg-[#0c141b] border-r border-white/5 fixed left-0 top-0 pt-24 pb-6 gap-2 z-40">
+<div class="px-6 mb-4">
+<div class="text-lg font-black text-[#c3f5ff]">The Vault</div>
+<div class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Pro Seller Suite</div>
+</div>
+<nav class="flex-1 space-y-1 px-3">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-200 hover:bg-white/5 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium text-sm">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-200 hover:bg-white/5 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">database</span>
+<span class="font-medium text-sm">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-[#00e5ff]/10 to-transparent text-[#00e5ff] border-r-2 border-[#00e5ff] rounded-l-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-medium text-sm">Interaction</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-200 hover:bg-white/5 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-medium text-sm">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-200 hover:bg-white/5 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-medium text-sm">Pricing</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-200 hover:bg-white/5 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-medium text-sm">Analytics</span>
+</a>
+</nav>
+<div class="px-3 mt-auto space-y-1">
+<button class="w-full mb-4 bg-gradient-to-r from-[#c3f5ff] to-[#00e5ff] text-on-primary py-3 rounded-xl font-bold text-sm shadow-lg shadow-cyan-500/20 active:scale-95 transition-transform">
+                Add New Card
+            </button>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-200 hover:bg-white/5 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-medium text-sm">Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-error/70 hover:text-error hover:bg-white/5 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-medium text-sm">Log Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="pl-0 md:pl-64 pt-20 h-screen flex flex-col md:flex-row overflow-hidden">
+<!-- Sidebar Chat List -->
+<section class="w-full md:w-80 flex flex-col bg-surface-container-low border-r border-white/5 shrink-0 overflow-y-auto">
+<div class="p-6 border-b border-white/5">
+<h2 class="text-xl font-bold text-primary">Percakapan</h2>
+<div class="flex gap-2 mt-4">
+<span class="px-3 py-1 bg-primary-container text-on-primary-container text-[10px] font-bold rounded-full uppercase tracking-tighter">Semua</span>
+<span class="px-3 py-1 bg-surface-variant text-on-surface-variant text-[10px] font-bold rounded-full uppercase tracking-tighter">Negosiasi</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto">
+<!-- Chat Item Active -->
+<div class="p-4 bg-surface-container-high border-r-4 border-primary cursor-pointer transition-colors">
+<div class="flex gap-3">
+<div class="relative shrink-0">
+<img alt="Buyer" class="w-12 h-12 rounded-xl object-cover" data-alt="Close up of a friendly male customer smiling, bright natural outdoor lighting, urban street background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKRMdGwQ58MWychB2hLd5aFLnLEX7K21-1MsxvAj7YD8FgmkeoTrRNQfyxif9FvqZMaSTB71iq1rIm13b8N1OtNCNBXDCkHpc0HW_hGTPISQRlIPwT0h-9YntO1tORbu9IL1GW6CyIoGIfZs7THp8qgjsWe9N-GilpWKs3CxbJx9rFvHp3vkvxEv00PinItlYTQxkAMkv3X172wpsT9NTE6Umqerkx1cJF8P3LAb58ClqkMaSQkNATPq2v39UkcIcufKRUDE-XzWx9"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-primary rounded-full border-2 border-surface-container-high"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-sm font-bold truncate">Aditya Pratama</h4>
+<span class="text-[10px] text-slate-500 whitespace-nowrap">14:20</span>
+</div>
+<p class="text-xs text-primary-fixed truncate">Menunggu konfirmasi tawaran...</p>
+<div class="mt-2 inline-flex items-center gap-1 px-2 py-0.5 bg-tertiary-container/10 border border-tertiary-container/30 rounded text-[9px] text-tertiary-fixed font-bold uppercase">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">sell</span>
+                                Tawaran Baru
+                            </div>
+</div>
+</div>
+</div>
+<!-- Chat Item Normal -->
+<div class="p-4 hover:bg-white/5 cursor-pointer transition-colors border-b border-white/5">
+<div class="flex gap-3">
+<img alt="Buyer" class="w-12 h-12 rounded-xl object-cover" data-alt="Portrait of a young female collector, sophisticated studio lighting with soft teal highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbtDcQOIOQfcCilbdm4nGnAEY9CuFs8tTPJb30aVZdkbgM9_PC-VInpUwEdfDiY6U7mELT8GNpWuIBhP6gBV9k5CZuTd_0Xg-TZahVDXs6-IOJJjQ0hNU5VgfKnYh5KwB_otl8vJhvhZhr-awyfLbWGpewIjtZ0tJESqpT98qoRjOAwZ5mM-kotlw4NPoT_ypbf0mhGLcYwt0oXfGDrDsA4tgQ1BiLl5GPO89PjeMQ0c1zfM0Aru0R__qrsqzpSVIts3Wr-Kvbo6yK"/>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-sm font-bold truncate">Siska Amelia</h4>
+<span class="text-[10px] text-slate-500 whitespace-nowrap">10:45</span>
+</div>
+<p class="text-xs text-slate-500 truncate">Apakah kondisi kartu masih Mint?</p>
+</div>
+</div>
+</div>
+<!-- Chat Item Normal -->
+<div class="p-4 hover:bg-white/5 cursor-pointer transition-colors border-b border-white/5">
+<div class="flex gap-3">
+<img alt="Buyer" class="w-12 h-12 rounded-xl object-cover" data-alt="Professional male profile photo, modern office background with blue ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbtDcQOIOQfcCilbdm4nGnAEY9CuFs8tTPJb30aVZdkbgM9_PC-VInpUwEdfDiY6U7mELT8GNpWuIBhP6gBV9k5CZuTd_0Xg-TZahVDXs6-IOJJjQ0hNU5VgfKnYh5KwB_otl8vJhvhZhr-awyfLbWGpewIjtZ0tJESqpT98qoRjOAwZ5mM-kotlw4NPoT_ypbf0mhGLcYwt0oXfGDrDsA4tgQ1BiLl5GPO89PjeMQ0c1zfM0Aru0R__qrsqzpSVIts3Wr-Kvbo6yK"/>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-sm font-bold truncate">Budi Santoso</h4>
+<span class="text-[10px] text-slate-500 whitespace-nowrap">Kemarin</span>
+</div>
+<p class="text-xs text-slate-500 truncate">Terima kasih, kartunya sudah sampai dengan aman!</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Interaction Canvas -->
+<section class="flex-1 flex flex-col bg-background relative">
+<!-- Chat Header -->
+<div class="h-20 flex items-center justify-between px-8 bg-surface-container/30 backdrop-blur-md border-b border-white/5">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Active Buyer" class="w-10 h-10 rounded-full object-cover" data-alt="Male customer avatar, friendly expression, clear focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbtDcQOIOQfcCilbdm4nGnAEY9CuFs8tTPJb30aVZdkbgM9_PC-VInpUwEdfDiY6U7mELT8GNpWuIBhP6gBV9k5CZuTd_0Xg-TZahVDXs6-IOJJjQ0hNU5VgfKnYh5KwB_otl8vJhvhZhr-awyfLbWGpewIjtZ0tJESqpT98qoRjOAwZ5mM-kotlw4NPoT_ypbf0mhGLcYwt0oXfGDrDsA4tgQ1BiLl5GPO89PjeMQ0c1zfM0Aru0R__qrsqzpSVIts3Wr-Kvbo6yK"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-primary rounded-full border-2 border-background"></span>
+</div>
+<div>
+<h3 class="font-bold text-on-surface">Aditya Pratama</h3>
+<p class="text-[10px] text-primary flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-primary rounded-full"></span> Online
+                        </p>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">call</span></button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">videocam</span></button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+</div>
+<!-- Messages Area -->
+<div class="flex-1 p-8 overflow-y-auto space-y-6 flex flex-col">
+<div class="self-center px-4 py-1 bg-surface-container-high rounded-full text-[10px] text-slate-400 font-medium tracking-wider uppercase">Kamis, 24 Oktober</div>
+<!-- Buyer Message -->
+<div class="flex items-end gap-3 max-w-[70%]">
+<img alt="Buyer" class="w-8 h-8 rounded-lg object-cover" data-alt="Avatar Aditya" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbtDcQOIOQfcCilbdm4nGnAEY9CuFs8tTPJb30aVZdkbgM9_PC-VInpUwEdfDiY6U7mELT8GNpWuIBhP6gBV9k5CZuTd_0Xg-TZahVDXs6-IOJJjQ0hNU5VgfKnYh5KwB_otl8vJhvhZhr-awyfLbWGpewIjtZ0tJESqpT98qoRjOAwZ5mM-kotlw4NPoT_ypbf0mhGLcYwt0oXfGDrDsA4tgQ1BiLl5GPO89PjeMQ0c1zfM0Aru0R__qrsqzpSVIts3Wr-Kvbo6yK"/>
+<div class="p-4 bg-surface-container rounded-2xl rounded-bl-none">
+<p class="text-sm">Halo gan, saya tertarik dengan kartu Charizard Base Set Shadowless-nya. Bisa kurang nggak harganya?</p>
+<span class="block text-[9px] text-slate-500 mt-2 text-right">14:15</span>
+</div>
+</div>
+<!-- Seller Message -->
+<div class="self-end flex items-end gap-3 max-w-[70%]">
+<div class="p-4 bg-primary-container text-on-primary-container rounded-2xl rounded-br-none shadow-lg shadow-cyan-500/5">
+<p class="text-sm font-medium">Halo Aditya! Kartu ini kondisinya PSA 9. Masih bisa nego tipis-tipis. Mau tawar berapa?</p>
+<span class="block text-[9px] text-on-primary-container/60 mt-2 text-right">14:17</span>
+</div>
+<img alt="Seller" class="w-8 h-8 rounded-lg object-cover" data-alt="Seller Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbtDcQOIOQfcCilbdm4nGnAEY9CuFs8tTPJb30aVZdkbgM9_PC-VInpUwEdfDiY6U7mELT8GNpWuIBhP6gBV9k5CZuTd_0Xg-TZahVDXs6-IOJJjQ0hNU5VgfKnYh5KwB_otl8vJhvhZhr-awyfLbWGpewIjtZ0tJESqpT98qoRjOAwZ5mM-kotlw4NPoT_ypbf0mhGLcYwt0oXfGDrDsA4tgQ1BiLl5GPO89PjeMQ0c1zfM0Aru0R__qrsqzpSVIts3Wr-Kvbo6yK"/>
+</div>
+<!-- Offer Widget In-Chat -->
+<div class="self-center w-full max-w-sm">
+<div class="bg-surface-container-highest/50 backdrop-blur-xl p-6 rounded-3xl border border-primary/20 shadow-2xl relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-primary-container"></div>
+<div class="flex justify-between items-start mb-6">
+<div>
+<h5 class="text-[10px] font-bold text-primary uppercase tracking-widest mb-1">Tawaran Diterima</h5>
+<div class="text-2xl font-black text-on-surface">Rp 4.500.000</div>
+</div>
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-black rounded border border-primary/20">PENDING</span>
+</div>
+<div class="flex gap-3 mb-6 bg-surface-container-lowest/50 p-3 rounded-2xl">
+<img alt="TCG Card" class="w-12 h-16 object-cover rounded-md" data-alt="Close up of a rare Pokémon card, Charizard hologram shimmering with holographic effect, macro photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy-vMOYuajYZas1ghXs3gm0H_9xzlXEXzHid-BXnI2sfbstkBkNrmEJ-nys02r2AwfJp-yGHi5D3Q_yG7HCI3U_wRWVEg1rt4yEREVGOhShc1onStBeOBYrJ39ffeTQT1CvAYCOH58-CRS33L9MNbtGM2q-H-iOwymG5x7498rHtzX9bLWeEORQjg2XVCm7olhUGCuhe0X7O4n-9nkPG1l9VBnDfiTmZT5yfTiNugKBCM72JRhuHigMRzQeG3ImVwzoqifm7o-x3WY"/>
+<div>
+<div class="text-xs font-bold">Charizard Base Set Shadowless</div>
+<div class="text-[10px] text-slate-500">Grading: PSA 9 Mint</div>
+<div class="text-[10px] text-secondary-fixed-dim mt-1">Harga Awal: Rp 5.200.000</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="py-2.5 bg-error/10 hover:bg-error/20 text-error rounded-xl text-xs font-bold transition-colors">Tolak</button>
+<button class="py-2.5 bg-gradient-to-r from-[#c3f5ff] to-[#00e5ff] text-on-primary rounded-xl text-xs font-bold shadow-lg shadow-cyan-500/20 active:scale-95 transition-transform">Terima Tawaran</button>
+</div>
+<button class="w-full mt-3 py-2 text-slate-400 hover:text-white text-[10px] font-bold uppercase tracking-widest transition-colors">Kirim Tawaran Balik</button>
+</div>
+</div>
+<div class="flex items-end gap-3 max-w-[70%]">
+<img alt="Buyer" class="w-8 h-8 rounded-lg object-cover" data-alt="Avatar Aditya" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1LeYiqpVE2_YTUE2VPpOD5TL7Q7QICkjbo0LxC-FNGyqsaM-6UvRXuSA2WgRZ-9eU3znNcT-w_RlOIh-62rn3bUoO_IeI6zpJDQgSK1yVJG8NCpQfagHCqCUo3bhdk__0W-riwyQ0KLm9q8FuWJjoWuO7eAlb5jRI87v5wliMvWnH69pbnfADZBM8apNnWtKlaiQ2z-aO6u8ZAtHLFf6hay2g9kujwVPJuIQC4MQlZ9znTjDocFbKDuXl6tAtLp0QKXz2ef2a7v19"/>
+<div class="p-4 bg-surface-container rounded-2xl rounded-bl-none">
+<p class="text-sm">Itu tawaran maksimal saya mas, mengingat ada sedikit titik putih di pojok kanan atas. Gimana?</p>
+<span class="block text-[9px] text-slate-500 mt-2 text-right">14:20</span>
+</div>
+</div>
+</div>
+<!-- Message Input -->
+<div class="p-6 bg-surface-container-low/80 backdrop-blur-xl">
+<div class="flex items-center gap-4 bg-surface-container-lowest rounded-2xl px-4 py-2 border border-white/5">
+<button class="text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">add_circle</span></button>
+<button class="text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">image</span></button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-sm py-3" placeholder="Ketik pesan di sini..." type="text"/>
+<button class="bg-primary-container text-on-primary-container p-2 rounded-xl shadow-lg shadow-cyan-500/10"><span class="material-symbols-outlined">send</span></button>
+</div>
+</div>
+</section>
+<!-- Right Sidebar: Info & Reviews -->
+<section class="w-full md:w-96 flex flex-col bg-surface-container border-l border-white/5 overflow-y-auto">
+<!-- Tabs -->
+<div class="flex border-b border-white/5">
+<button class="flex-1 py-4 text-xs font-bold text-primary border-b-2 border-primary uppercase tracking-tighter">Profil &amp; Review</button>
+<button class="flex-1 py-4 text-xs font-bold text-slate-500 uppercase tracking-tighter hover:text-slate-300">Detail Item</button>
+</div>
+<div class="p-6">
+<!-- User Profile Summary -->
+<div class="text-center mb-8">
+<div class="w-24 h-24 mx-auto rounded-3xl overflow-hidden mb-4 border-2 border-primary/20 p-1">
+<img alt="Buyer Large" class="w-full h-full object-cover rounded-2xl" data-alt="Detailed portrait of Aditya Pratama, clear and professional for buyer profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAi3tgzLZSgl4nwKgkDrlH5riMmLJAe7AUq8C3JReoCkAEkgXGR2Tv_t7YYeGvWG-PPlSeddj8_FcMl0D1ProvCOCQXFV8jWILP8P04B-9GwIRmx-33QuBf3Q-PgmgKlDttQsHrzPNsYVVx76GAkLMkxZwj16W7hJCTDK4NzHvdhsjNfV69MerRjbyAN9ygOaZJq6K_YoXpTb6paBPA9bxH_yQq5W2JVYAq7tSTev023yLMc3ZTbHYNeCQXF2OpHTfc-8a66g43_B12"/>
+</div>
+<h4 class="text-lg font-bold">Aditya Pratama</h4>
+<p class="text-xs text-slate-500 mb-4">Bergabung sejak Jan 2023 • Jakarta</p>
+<div class="flex justify-center gap-6">
+<div class="text-center">
+<div class="text-sm font-bold text-primary">42</div>
+<div class="text-[10px] text-slate-500 uppercase font-bold">Transaksi</div>
+</div>
+<div class="text-center">
+<div class="text-sm font-bold text-secondary-fixed-dim">4.9</div>
+<div class="text-[10px] text-slate-500 uppercase font-bold">Rating</div>
+</div>
+<div class="text-center">
+<div class="text-sm font-bold text-tertiary-fixed">8</div>
+<div class="text-[10px] text-slate-500 uppercase font-bold">Review</div>
+</div>
+</div>
+</div>
+<!-- Review Section -->
+<div>
+<div class="flex justify-between items-center mb-6">
+<h5 class="text-sm font-bold uppercase tracking-widest text-on-surface">Review Pembeli</h5>
+<span class="text-xs text-primary font-bold">Lihat Semua</span>
+</div>
+<div class="space-y-6">
+<!-- Review Item 1 -->
+<div class="p-4 bg-surface-container-low rounded-2xl">
+<div class="flex justify-between items-start mb-2">
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-fixed-dim text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-fixed-dim text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-fixed-dim text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-fixed-dim text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-[10px] text-slate-500">2 bln lalu</span>
+</div>
+<p class="text-xs italic text-slate-400 mb-3">"Pembeli yang sangat sopan dan to the point. Pembayaran langsung dilakukan setelah deal. Recommended buyer!"</p>
+<div class="flex items-center gap-2">
+<img alt="Reviewer" class="w-5 h-5 rounded-full object-cover" data-alt="Small avatar of a seller reviewer, sharp and clear" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_fnsc_fih7-lE-oiVHDRRcURF98mEHJS30U-Tg0tDiemDeQmi0LOMt6IEtD0_nn-1c8wqO-Ok0bzT4BvH_0fZc-WQfThy7yuJka-WkGU6gVGcaYtIRafck-aypb2V-uhm82bb1SXK8fe-SHbfkEyIstDRQHFgcrFQ2iO-hf2CCM9g5U4zqFkoagUhkIuic3omtqKhNSEkh1miY4gfxtcykDhNPkpjLmKXET6x2tDvG_QAdGWXjlg1V6-HeDlw1-1a1B5ykFYeUG7p"/>
+<span class="text-[10px] font-bold text-slate-500">Indra Collection</span>
+</div>
+</div>
+<!-- Review Item 2 -->
+<div class="p-4 bg-surface-container-low rounded-2xl">
+<div class="flex justify-between items-start mb-2">
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-fixed-dim text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-fixed-dim text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-fixed-dim text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-slate-600 text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-[10px] text-slate-500">4 bln lalu</span>
+</div>
+<p class="text-xs italic text-slate-400 mb-3">"Deal cepat, gak pake lama. Mantap."</p>
+<div class="flex items-center gap-2">
+<img alt="Reviewer" class="w-5 h-5 rounded-full object-cover" data-alt="Male seller reviewer profile image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmEOeJuVCcbLfhxq79cxzit-ngroe8PsiiiH2Bmv_xmu5PCrrygrXLnKcPpOwXFwAWQoYjgYtRUNNWYVjHgGIVtKMTrOsnRiE_AkK-GA-FCF08d7fk46ZxYE3aFH6RvIM30XntCO-HY3vtXT6-kv0aO11H7gpwhV2ImdDpEsZO2Rd93sUaauIGJReh7LKg1uk5Z3wB-szC9dTDD31bx4BsWQS-ZSzt08tWe_MyOmBxKWY82pIcEiI__W1JfqkVyFp7KOaeEFVWkFUs"/>
+<span class="text-[10px] font-bold text-slate-500">TCG Hub Indo</span>
+</div>
+</div>
+</div>
+<!-- Footer Action -->
+<div class="mt-8 pt-6 border-t border-white/5 space-y-3">
+<button class="w-full py-3 bg-surface-container-highest text-on-surface rounded-xl text-xs font-bold flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">block</span> Blokir Pembeli
+                        </button>
+<button class="w-full py-3 bg-error-container/20 text-error rounded-xl text-xs font-bold flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">report</span> Laporkan Masalah
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

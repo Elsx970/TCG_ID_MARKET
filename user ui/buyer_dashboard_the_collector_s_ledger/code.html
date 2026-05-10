@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#141c23",
+                        "outline-variant": "#3b494c",
+                        "on-secondary-container": "#725f00",
+                        "on-background": "#dbe3ed",
+                        "on-secondary-fixed": "#221b00",
+                        "on-error-container": "#ffdad6",
+                        "inverse-surface": "#dbe3ed",
+                        "primary": "#c3f5ff",
+                        "primary-fixed": "#9cf0ff",
+                        "on-surface": "#dbe3ed",
+                        "on-secondary-fixed-variant": "#544600",
+                        "surface-container-high": "#232b32",
+                        "on-tertiary-container": "#8236a0",
+                        "background": "#0c141b",
+                        "tertiary-fixed-dim": "#edb1ff",
+                        "on-tertiary-fixed-variant": "#6e208c",
+                        "error": "#ffb4ab",
+                        "surface-container": "#182028",
+                        "on-primary-container": "#00626e",
+                        "surface-bright": "#323a42",
+                        "inverse-on-surface": "#293139",
+                        "on-primary": "#00363d",
+                        "secondary": "#fff9ef",
+                        "primary-container": "#00e5ff",
+                        "surface-variant": "#2e363d",
+                        "on-tertiary": "#520070",
+                        "surface": "#0c141b",
+                        "primary-fixed-dim": "#00daf3",
+                        "surface-tint": "#00daf3",
+                        "secondary-container": "#ffdb3c",
+                        "on-primary-fixed": "#001f24",
+                        "on-tertiary-fixed": "#320046",
+                        "secondary-fixed-dim": "#e9c400",
+                        "secondary-fixed": "#ffe16d",
+                        "tertiary-fixed": "#f9d8ff",
+                        "surface-container-highest": "#2e363d",
+                        "on-error": "#690005",
+                        "surface-container-lowest": "#070f16",
+                        "on-primary-fixed-variant": "#004f58",
+                        "inverse-primary": "#006875",
+                        "outline": "#849396",
+                        "surface-dim": "#0c141b",
+                        "tertiary": "#fde5ff",
+                        "on-surface-variant": "#bac9cc",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#f1bfff",
+                        "on-secondary": "#3a3000"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #0c141b; color: #dbe3ed; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel { background: rgba(46, 54, 61, 0.6); backdrop-filter: blur(20px); }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #3b494c; border-radius: 10px; }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="h-screen w-64 fixed left-0 top-0 hidden lg:flex flex-col bg-[#0c141b] shadow-[10px_0_30px_rgba(0,0,0,0.5)] z-40">
+<div class="flex flex-col h-full py-8 space-y-2">
+<div class="px-6 mb-8">
+<div class="text-lg font-bold text-[#c3f5ff] flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">database</span>
+                    The Vault
+                </div>
+<div class="text-[10px] uppercase tracking-[0.2em] text-slate-500 mt-1">Elite Collector Status</div>
+</div>
+<nav class="flex-1">
+<a class="bg-gradient-to-r from-[#00e5ff]/20 to-transparent text-[#00e5ff] border-l-4 border-[#00e5ff] px-4 py-3 ml-2 rounded-l-lg flex items-center gap-3 font-semibold text-sm" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Marketplace
+                </a>
+<a class="text-slate-500 px-6 py-3 hover:text-slate-200 transition-all flex items-center gap-3 font-semibold text-sm hover:bg-white/5" href="#">
+<span class="material-symbols-outlined">database</span>
+                    My Collection
+                </a>
+<a class="text-slate-500 px-6 py-3 hover:text-slate-200 transition-all flex items-center gap-3 font-semibold text-sm hover:bg-white/5" href="#">
+<span class="material-symbols-outlined">package_2</span>
+                    Orders
+                </a>
+<a class="text-slate-500 px-6 py-3 hover:text-slate-200 transition-all flex items-center gap-3 font-semibold text-sm hover:bg-white/5" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+                    Price Trends
+                </a>
+<a class="text-slate-500 px-6 py-3 hover:text-slate-200 transition-all flex items-center gap-3 font-semibold text-sm hover:bg-white/5" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</nav>
+<div class="px-6 pt-6">
+<button class="w-full py-3 px-4 bg-gradient-to-r from-[#c3f5ff] to-[#00e5ff] text-[#00363d] rounded-xl font-bold text-sm shadow-lg shadow-[#00e5ff]/20 active:scale-95 transition-transform">
+                    Add New Asset
+                </button>
+</div>
+<div class="mt-auto border-t border-white/5 pt-4">
+<a class="text-slate-500 px-6 py-3 hover:text-slate-200 transition-all flex items-center gap-3 font-semibold text-sm" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+                    Support
+                </a>
+<a class="text-slate-500 px-6 py-3 hover:text-slate-200 transition-all flex items-center gap-3 font-semibold text-sm" href="#">
+<span class="material-symbols-outlined">logout</span>
+                    Log Out
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:ml-64 min-h-screen">
+<!-- TopNavBar (Authority: JSON) -->
+<header class="bg-[#0c141b]/80 backdrop-blur-xl fixed top-0 right-0 left-0 lg:left-64 z-30 shadow-2xl shadow-[#00e5ff]/5">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-[1920px] mx-auto">
+<div class="text-xl font-black tracking-tighter text-[#c3f5ff] uppercase lg:hidden">
+                    The Collector's Ledger
+                </div>
+<div class="hidden lg:block">
+<h1 class="text-on-surface font-bold text-xl">Dashboard Kolektor</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center bg-surface-container-lowest rounded-full px-4 py-1.5 border border-outline-variant/10">
+<span class="material-symbols-outlined text-outline text-sm">search</span>
+<input class="bg-transparent border-none text-sm focus:ring-0 text-on-surface w-48" placeholder="Cari aset..." type="text"/>
+</div>
+<div class="flex items-center gap-4 text-slate-400">
+<button class="hover:text-primary transition-colors active:scale-95">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<button class="hover:text-primary transition-colors active:scale-95 relative">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-primary-container rounded-full"></span>
+</button>
+<button class="hover:text-primary transition-colors active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border-2 border-primary/20">
+<img alt="Collector Profile Avatar" data-alt="professional portrait of a confident man with a slight smile in a modern studio setting with blue ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqm6VHzpZreNaG9-FfjH_xhK1cuFZMGULEuiQcrtyzUjONYi8tEJQBm_rWDl7hzb4kv9oNFt1vYtlUYfRwRqTRR9lLAwMElx2Xif9WdxV7uY0YKWbFqvSXwEUBHVxoRRojn0J3qvVXGhvKuwzYpjAyXLa6zfHBt1Zy8O3FyHSESI3VXzFMfczV-zjBimSIztRRU6-dX5K_K5IJwYOliA4ixYGGRVRoeULMve_J5TVwCw-_eJ3J2E4p_JK2VMIpNVjtCMqXX3LYX0JS"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<div class="pt-24 pb-12 px-6 lg:px-10 max-w-[1600px] mx-auto space-y-8">
+<!-- Summary Cards Section -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container rounded-xl p-6 flex flex-col justify-between min-h-[160px] relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+</div>
+<div>
+<span class="text-label-sm text-outline uppercase tracking-widest font-bold">Total Koleksi</span>
+<div class="text-4xl font-black text-primary mt-2 tracking-tight">Rp 124.5M</div>
+</div>
+<div class="flex items-center gap-2 text-primary-fixed text-sm font-semibold">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>+12.4% bulan ini</span>
+</div>
+</div>
+<div class="bg-surface-container rounded-xl p-6 flex flex-col justify-between min-h-[160px] relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl" style="font-variation-settings: 'FILL' 1;">package_2</span>
+</div>
+<div>
+<span class="text-label-sm text-outline uppercase tracking-widest font-bold">Pesanan Aktif</span>
+<div class="text-4xl font-black text-on-surface mt-2 tracking-tight">08</div>
+</div>
+<div class="flex items-center gap-2 text-secondary-fixed-dim text-sm font-semibold">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>3 pesanan dalam pengiriman</span>
+</div>
+</div>
+<div class="bg-surface-container rounded-xl p-6 flex flex-col justify-between min-h-[160px] relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl" style="font-variation-settings: 'FILL' 1;">gavel</span>
+</div>
+<div>
+<span class="text-label-sm text-outline uppercase tracking-widest font-bold">Tawaran Menunggu</span>
+<div class="text-4xl font-black text-on-surface mt-2 tracking-tight">14</div>
+</div>
+<div class="flex items-center gap-2 text-tertiary-fixed-dim text-sm font-semibold">
+<span class="material-symbols-outlined text-sm">history_edu</span>
+<span>5 tawaran baru diterima</span>
+</div>
+</div>
+</section>
+<!-- Main Dashboard Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+<!-- Left Column: Orders & Negotiation -->
+<div class="xl:col-span-8 space-y-8">
+<!-- Pesanan Terbaru -->
+<section class="bg-surface-container rounded-xl overflow-hidden">
+<div class="p-6 flex justify-between items-center">
+<h2 class="text-xl font-bold text-on-surface">Pesanan Terbaru</h2>
+<button class="text-primary text-sm font-semibold hover:underline">Lihat Semua</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-high/50 text-outline text-xs uppercase tracking-widest">
+<tr>
+<th class="px-6 py-4 font-bold">Aset / Kartu</th>
+<th class="px-6 py-4 font-bold">No. Pesanan</th>
+<th class="px-6 py-4 font-bold">Status</th>
+<th class="px-6 py-4 font-bold">Estimasi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5">
+<tr class="hover:bg-surface-container-high/50 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-12 h-16 rounded bg-surface-container-highest overflow-hidden">
+<img alt="Card Preview" data-alt="close-up of a holographic rare trading card with vibrant shimmering colors and intricate illustrations in a protective plastic sleeve" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-uS6bZfvFnEHS_BK9Go6LLzGYFWYvZJuTgHRjcY6Wv88m34qY5XM6IkHnTCjK4pKnPjgNC0Rj4qIu4t-xIEyeIlCMNke_8WXIiv1O8SBvHMJUEGfO6X_4kTynrPyeGyXVW6qsIGU-Cbb8mjbTcqO1d-w-8IO3NC8YcQCwPRMR1F72ZW5-VNJWkhr9X6iZ1X8Lrij7W941MHVYIlmwW_DSzLMw3tX6Le2l__-d8GYMNXf0qlORVtOG44IXytJ8eQcqskxlxMFZB8-O"/>
+</div>
+<div>
+<div class="font-bold text-on-surface">Charizard 1st Ed. Shadowless</div>
+<div class="text-xs text-outline">Mint (PSA 10)</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm font-mono text-slate-400">#TCG-992011</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase bg-primary-container/10 text-primary-container border border-primary-container/20">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                                                Dikirim
+                                            </span>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface">Besok, 14:00</td>
+</tr>
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-12 h-16 rounded bg-surface-container-highest overflow-hidden">
+<img alt="Card Preview" data-alt="a rare black lotus magic the gathering card floating in a dark room with subtle purple magical aura and particles" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiDLPGYhWrgMMn3MQbQVEKSC8MvtjrXMy1QIUuHcx6WqOxATshriL0NL0x7ieehF-m4jmwGF3QN8wIoAlGnkO6WY4t0xlhyl3WgXfumKDISGCCZrXtPAxoee-BEiFZ4Aa0Xa6tL0IhTkHa1LT6V2rFLrlMCwIY4xAULeysMVkJynX8gSOZp9wSZdaAs7-tzxazBqHynKAHGU6zbxbZjajCWdVTvlVGa1VrGGiSewH_lTQfaEbHK3aaQRbUoxwJkbhNP33GEQuLALNU"/>
+</div>
+<div>
+<div class="font-bold text-on-surface">Black Lotus Alpha Edition</div>
+<div class="text-xs text-outline">Near Mint</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm font-mono text-slate-400">#TCG-992005</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase bg-secondary-container/10 text-secondary-container border border-secondary-container/20">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container animate-pulse"></span>
+                                                Dikemas
+                                            </span>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface">24 Okt</td>
+</tr>
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-12 h-16 rounded bg-surface-container-highest overflow-hidden">
+<img alt="Card Preview" data-alt="a stack of pokemon trading cards with a blue energy card on top focusing on the texture and glossy finish" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBO13Rc9Nw7h6hrfdIF17d-ul41ckAUklsy8gPEutgKOcuOvtlK1xXmU3zdYQIRtnbi2GvJIx0mCsgKvFe2bZ6pK9OiFdSzdwoqaYpYPQ8sy_y33CvJJcLTQYi_8fZ4yo-VQ0jFNQLf94SX_lRUGfbomJXs29uZuyKHbON9PymRkuLDzOKX58qOEAf8E-Pvd6pxaGl-ZEFiRxdnSPY0jG3gGYM7NTqhjq0Xw_VCzNcwAZf7I77IGuHx-0NqhokkaWs4zc1zf1Rk0nq"/>
+</div>
+<div>
+<div class="font-bold text-on-surface">Lugia Crystal Holo</div>
+<div class="text-xs text-outline">Excellent</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm font-mono text-slate-400">#TCG-991988</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase bg-outline-variant/20 text-outline border border-outline-variant/30">
+                                                Sampai
+                                            </span>
+</td>
+<td class="px-6 py-5 text-sm text-slate-400">Selesai</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Aktivitas Negosiasi -->
+<section class="bg-surface-container rounded-xl p-6">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-xl font-bold text-on-surface">Aktivitas Negosiasi</h2>
+<div class="flex gap-2">
+<button class="p-2 bg-surface-container-high rounded-lg text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-low border border-outline-variant/10 hover:border-primary/30 transition-all cursor-pointer group">
+<div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Seller Avatar" data-alt="avatar of a bearded man with glasses in a minimalist modern setting, professional and trustworthy look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsnAUNuNO0wbS_SgIZzfvvYazkuG8wYFDSli1NaUa43eWYXjWEdrc44aI0OzVsekz0OlJ4B_obiyvX9czxr2SZx1GumuCbaVaKt_py4l5-0FE7h6YL-DxKrzOu9f2l683AlvF7XFZEZ1UD2Iv4LmqPoN6uMMmK1FRnwLTCZJVWqmI1YTJbQJRDiFhD3uimNtQTgwMeqzfkndiIgvyt62aT9YODQ1iNhvGb8L5P9QcfOnBg64aSrsm5kCUYio-jy0gkcj1S1RLSmgos"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<h4 class="font-bold text-on-surface group-hover:text-primary transition-colors">EliteCards_JKT <span class="text-xs font-normal text-outline ml-2">Baru saja</span></h4>
+<div class="text-primary-fixed font-black">Rp 4.250.000</div>
+</div>
+<p class="text-sm text-slate-400 mt-1">Mengirimkan tawaran balik (Counter-offer) untuk <span class="text-on-surface font-semibold">Mewtwo GX SV59</span></p>
+</div>
+<div class="flex flex-col gap-2">
+<button class="px-4 py-1.5 bg-primary-container text-on-primary font-bold text-xs rounded-lg active:scale-95 transition-transform">Terima</button>
+<button class="px-4 py-1.5 bg-surface-variant text-on-surface-variant font-bold text-xs rounded-lg active:scale-95 transition-transform">Nego</button>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-low border border-outline-variant/10">
+<div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Seller Avatar" data-alt="portrait of a professional woman with a friendly expression in a modern bright office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-HcANucdgmoiRTqLZ7B1Ykgta9m6kSLSCE8RpmuJTg1vJfSJ06gEhQ_ekOyJ1JpyKuqoArSuX6elT4pRhYhQZhT1yv4molZAnPWZ0VECX3N1CXLtvigIWaZYZdeKWLS2_o5vHCn_2tY1pEhvuHQ3lWFbiWSPNyUFfKYD_YgbXnpyyUKu1VNjSfz19-V44uU-2q7g9a0R1uP6JpJvwpy6AFUIhWWtIq53EGo3lYkGlUKSJieeKkwVpVw5nK_nyImlyC_4eSwRI_sPK"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<h4 class="font-bold text-on-surface">VaultMaster88 <span class="text-xs font-normal text-outline ml-2">2 jam yang lalu</span></h4>
+<div class="text-outline line-through text-xs italic">Rp 8.000.000</div>
+</div>
+<p class="text-sm text-slate-400 mt-1">Tawaran Anda <span class="text-error font-semibold">Ditolak</span> untuk <span class="text-on-surface font-semibold">Skyridge Ho-Oh</span>. Penjual belum siap turun harga.</p>
+</div>
+<div class="px-4 py-1.5 text-xs text-outline font-bold">Closed</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Wishlist & Trends -->
+<div class="xl:col-span-4 space-y-8">
+<!-- Wishlist Update -->
+<section class="bg-gradient-to-br from-surface-container to-surface-container-high rounded-xl p-6 border border-primary/5">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+<h2 class="text-xl font-bold text-on-surface">Wishlist Update</h2>
+</div>
+<div class="space-y-6">
+<div class="flex gap-4 group">
+<div class="w-20 h-28 flex-shrink-0 rounded-lg bg-surface-container-lowest border border-outline-variant/20 overflow-hidden relative">
+<img alt="Card Wishlist" data-alt="a highly detailed shiny pokemon card showing a dragon-like creature with fire effects and premium holographic texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZIbHn--yyYke4QUak4Wc68ksiXyG_Xvh4ktmSGtrvOA-q_zs9VnhXhdPIN86KOk0Imsfcd3uUrHVPRzSvbluXoBIL-Dq3XRmO5KhNRIwMeWExGeuXSHdfNIzgi_LQLLf8hcP0JGhg2xi_6ApIdvuy1bGuk5Pe76Q5vnI9Z5Wt154JznHL33kcutPSFkVmvFA1tsBbLyrXsSZfPwulBDnupikZzklSiyuEB-1p2d7nKZlHxeaqX1oXfoUgK1uCLPZMlmjW3GVswVIB"/>
+<div class="absolute bottom-0 inset-x-0 bg-error text-on-error text-[10px] font-black text-center py-1">-15% OFF</div>
+</div>
+<div class="flex flex-col justify-center">
+<h4 class="font-bold text-on-surface group-hover:text-primary transition-colors">Blastoise Base Set</h4>
+<div class="mt-2 flex flex-col">
+<span class="text-outline text-xs line-through">Rp 2.100.000</span>
+<span class="text-primary font-black text-lg">Rp 1.785.000</span>
+</div>
+<button class="mt-3 text-xs font-bold text-on-primary bg-primary px-3 py-1.5 rounded-lg w-fit active:scale-95 transition-transform">Checkout Sekarang</button>
+</div>
+</div>
+<div class="flex gap-4 group">
+<div class="w-20 h-28 flex-shrink-0 rounded-lg bg-surface-container-lowest border border-outline-variant/20 overflow-hidden relative">
+<img alt="Card Wishlist" data-alt="a dark magic card with intricate floral and gothic designs in a dark moody lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYynmnjB1njjPmLICapml6_mGhgscAlQWZZCmWtLvHVJeaGHg5OQgxewp1373LB5Zn80KiZASUrMHOW2XEiXL8A1ArFXILkMbW-RZ1qS1QGBxpKRL8UJarrHEOWpR-3hBbrTDj6TSHjJs7Zqu8jwd7S2QudJ-u9gFnpgKkfzoqJZH2dO90GaP2gOAK31XAeujH9w4xv5LTRtC4OOEXTBiyUqSnASb6wPflH-9UM98ctpEAuVCVXPmBjnf38EQYvkdlfVW5encDDlim"/>
+<div class="absolute bottom-0 inset-x-0 bg-error text-on-error text-[10px] font-black text-center py-1">-5% OFF</div>
+</div>
+<div class="flex flex-col justify-center">
+<h4 class="font-bold text-on-surface group-hover:text-primary transition-colors">Tundra Dual Land</h4>
+<div class="mt-2 flex flex-col">
+<span class="text-outline text-xs line-through">Rp 12.500.000</span>
+<span class="text-primary font-black text-lg">Rp 11.875.000</span>
+</div>
+<button class="mt-3 text-xs font-bold text-on-surface bg-surface-variant px-3 py-1.5 rounded-lg w-fit">Lihat Detail</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Price Trends Mini Widget -->
+<section class="bg-surface-container rounded-xl p-6">
+<h2 class="text-lg font-bold text-on-surface mb-4">Tren Portofolio</h2>
+<div class="h-40 w-full flex items-end gap-1 px-2 pb-2">
+<div class="flex-1 bg-outline-variant/20 rounded-t h-[40%] hover:bg-primary/40 transition-all cursor-pointer"></div>
+<div class="flex-1 bg-outline-variant/20 rounded-t h-[55%] hover:bg-primary/40 transition-all cursor-pointer"></div>
+<div class="flex-1 bg-outline-variant/20 rounded-t h-[50%] hover:bg-primary/40 transition-all cursor-pointer"></div>
+<div class="flex-1 bg-outline-variant/20 rounded-t h-[75%] hover:bg-primary/40 transition-all cursor-pointer"></div>
+<div class="flex-1 bg-primary/20 rounded-t h-[65%] hover:bg-primary/60 transition-all cursor-pointer border-t-2 border-primary"></div>
+<div class="flex-1 bg-primary/20 rounded-t h-[85%] hover:bg-primary/60 transition-all cursor-pointer border-t-2 border-primary"></div>
+<div class="flex-1 bg-primary-container rounded-t h-[100%] transition-all cursor-pointer shadow-[0_-5px_15px_rgba(0,229,255,0.3)]"></div>
+</div>
+<div class="flex justify-between text-[10px] text-outline mt-4 font-bold uppercase tracking-widest px-2">
+<span>Jul</span>
+<span>Agu</span>
+<span>Sep</span>
+<span>Okt</span>
+<span>Nov</span>
+<span>Des</span>
+<span class="text-primary">Jan</span>
+</div>
+<div class="mt-6 p-4 rounded-xl bg-surface-container-low border border-outline-variant/10">
+<div class="flex justify-between items-center">
+<span class="text-sm font-semibold text-slate-400">Insight Pasar</span>
+<span class="material-symbols-outlined text-primary text-sm">auto_awesome</span>
+</div>
+<p class="text-xs text-on-surface mt-2 leading-relaxed">
+                                Koleksi Anda meningkat <span class="text-primary font-bold">12%</span> karena lonjakan nilai kartu <span class="font-bold">Holo Rare</span> dari era EX.
+                            </p>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar for Mobile (Authority: JSON/Manual Rule) -->
+<nav class="fixed bottom-0 left-0 right-0 bg-[#0c141b]/95 backdrop-blur-md lg:hidden flex justify-around items-center py-4 px-6 z-50 border-t border-white/5">
+<button class="flex flex-col items-center gap-1 text-[#00e5ff]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-bold">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">storefront</span>
+<span class="text-[10px] font-bold">Market</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">database</span>
+<span class="text-[10px] font-bold">Vault</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">notifications</span>
+<span class="text-[10px] font-bold">Notif</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold">Profil</span>
+</button>
+</nav>
+<!-- FAB for Dashboard context (Authority: Shared Components Logic) -->
+<button class="fixed bottom-24 lg:bottom-12 right-6 lg:right-12 w-16 h-16 bg-gradient-to-tr from-[#00e5ff] to-[#c3f5ff] text-[#00363d] rounded-full shadow-[0_10px_40px_rgba(0,229,255,0.4)] flex items-center justify-center group active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined text-3xl font-bold group-hover:rotate-90 transition-transform duration-300">add</span>
+</button>
+</body></html>

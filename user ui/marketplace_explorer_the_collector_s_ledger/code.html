@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#141c23",
+                        "outline-variant": "#3b494c",
+                        "on-secondary-container": "#725f00",
+                        "on-background": "#dbe3ed",
+                        "on-secondary-fixed": "#221b00",
+                        "on-error-container": "#ffdad6",
+                        "inverse-surface": "#dbe3ed",
+                        "primary": "#c3f5ff",
+                        "primary-fixed": "#9cf0ff",
+                        "on-surface": "#dbe3ed",
+                        "on-secondary-fixed-variant": "#544600",
+                        "surface-container-high": "#232b32",
+                        "on-tertiary-container": "#8236a0",
+                        "background": "#0c141b",
+                        "tertiary-fixed-dim": "#edb1ff",
+                        "on-tertiary-fixed-variant": "#6e208c",
+                        "error": "#ffb4ab",
+                        "surface-container": "#182028",
+                        "on-primary-container": "#00626e",
+                        "surface-bright": "#323a42",
+                        "inverse-on-surface": "#293139",
+                        "on-primary": "#00363d",
+                        "secondary": "#fff9ef",
+                        "primary-container": "#00e5ff",
+                        "surface-variant": "#2e363d",
+                        "on-tertiary": "#520070",
+                        "surface": "#0c141b",
+                        "primary-fixed-dim": "#00daf3",
+                        "surface-tint": "#00daf3",
+                        "secondary-container": "#ffdb3c",
+                        "on-primary-fixed": "#001f24",
+                        "on-tertiary-fixed": "#320046",
+                        "secondary-fixed-dim": "#e9c400",
+                        "secondary-fixed": "#ffe16d",
+                        "tertiary-fixed": "#f9d8ff",
+                        "surface-container-highest": "#2e363d",
+                        "on-error": "#690005",
+                        "surface-container-lowest": "#070f16",
+                        "on-primary-fixed-variant": "#004f58",
+                        "inverse-primary": "#006875",
+                        "outline": "#849396",
+                        "surface-dim": "#0c141b",
+                        "tertiary": "#fde5ff",
+                        "on-surface-variant": "#bac9cc",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#f1bfff",
+                        "on-secondary": "#3a3000"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0c141b; }
+        ::-webkit-scrollbar-thumb { background: #3b494c; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00e5ff; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+<!-- TopNavBar -->
+<header class="bg-[#0c141b]/80 backdrop-blur-xl docked full-width top-0 z-50 bg-gradient-to-b from-[#0c141b] to-transparent shadow-2xl shadow-[#00e5ff]/5 sticky">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-[1920px] mx-auto">
+<div class="text-xl font-black tracking-tighter text-[#c3f5ff] uppercase font-['Inter'] antialiased tracking-tight">
+                THE COLLECTOR'S LEDGER
+            </div>
+<div class="hidden md:flex flex-1 max-w-xl mx-8 relative">
+<input class="w-full bg-surface-container-lowest border-none rounded-xl px-4 py-2 text-on-surface focus:ring-1 focus:ring-primary-container" placeholder="Cari kartu, set, atau koleksi..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-outline">search</span>
+</div>
+<div class="flex items-center space-x-6">
+<div class="hidden md:flex space-x-4">
+<span class="material-symbols-outlined text-slate-400 font-medium hover:text-white transition-colors cursor-pointer" data-icon="shopping_cart">shopping_cart</span>
+<span class="material-symbols-outlined text-slate-400 font-medium hover:text-white transition-colors cursor-pointer" data-icon="favorite">favorite</span>
+<span class="material-symbols-outlined text-slate-400 font-medium hover:text-white transition-colors cursor-pointer" data-icon="notifications">notifications</span>
+</div>
+<img alt="Collector Profile Avatar" class="w-10 h-10 rounded-full border-2 border-primary-container active:scale-95 duration-200 cursor-pointer" data-alt="Close up portrait of a professional collector wearing glasses in a high-tech illuminated room with cards in background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0lQE3_iHmHBIJcZkDSoz4GRnMgpyTStUeba9MO1sMjPBSfG_VXuTqYsT8onnK_tSurl5HjtvM5ONi81OVHhw4jcA4e-9sgDqdfeE8ob63dH8LkhTag4__cvI1afBsRwesfMTKHR8xSrXqk9OfPNBrFavk0xb8P24XGqsUfhPHUA23T9PLOV7C5j83nEzmV9Z3c9EsDpR1uwLsgmCWWMVFPieOCYz9rTFhZLA6HmBI6uoZJ0thIUUlZ-F2K6OUYG9Nb1d2tgIIBF0H"/>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="bg-[#0c141b] h-screen w-64 fixed left-0 top-0 hidden lg:flex flex-col bg-[#161f27] shadow-[10px_0_30px_rgba(0,0,0,0.5)] z-40">
+<div class="flex flex-col h-full py-8 space-y-2 font-['Inter'] text-sm font-semibold tracking-wide">
+<div class="px-6 mb-8">
+<div class="text-lg font-bold text-[#c3f5ff]">The Vault</div>
+<div class="text-xs text-slate-500">Elite Collector Status</div>
+</div>
+<nav class="flex-1">
+<a class="bg-gradient-to-r from-[#00e5ff]/20 to-transparent text-[#00e5ff] border-l-4 border-[#00e5ff] px-4 py-3 ml-2 rounded-l-lg flex items-center space-x-3" href="#">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span>Marketplace</span>
+</a>
+<a class="text-slate-500 px-6 py-3 hover:text-slate-200 transition-all hover:bg-white/5 flex items-center space-x-3" href="#">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+<span>My Collection</span>
+</a>
+<a class="text-slate-500 px-6 py-3 hover:text-slate-200 transition-all hover:bg-white/5 flex items-center space-x-3" href="#">
+<span class="material-symbols-outlined" data-icon="package_2">package_2</span>
+<span>Orders</span>
+</a>
+<a class="text-slate-500 px-6 py-3 hover:text-slate-200 transition-all hover:bg-white/5 flex items-center space-x-3" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span>Price Trends</span>
+</a>
+<a class="text-slate-500 px-6 py-3 hover:text-slate-200 transition-all hover:bg-white/5 flex items-center space-x-3" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="px-6 mt-auto space-y-4">
+<button class="w-full bg-gradient-to-r from-[#c3f5ff] to-[#00e5ff] text-on-primary-fixed py-3 rounded-xl font-bold transition-transform active:scale-95 shadow-lg shadow-primary-container/20">
+                        Add New Asset
+                    </button>
+<div class="pt-4 border-t border-outline-variant/30 space-y-2">
+<a class="text-slate-500 py-2 hover:text-slate-200 flex items-center space-x-3" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span>Support</span>
+</a>
+<a class="text-slate-500 py-2 hover:text-slate-200 flex items-center space-x-3" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Log Out</span>
+</a>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-64 p-6 md:p-8">
+<!-- Trending Now - Asymmetric Bento Header -->
+<section class="mb-12">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="bolt">bolt</span>
+                        Trending Now
+                    </h2>
+<button class="text-primary-container text-sm font-semibold hover:underline">Lihat Semua</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 h-auto md:h-80">
+<div class="md:col-span-2 relative rounded-2xl overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent z-10"></div>
+<img alt="Trending Pokemon Card" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Epic close-up of a rare holographic Charizard Pokemon card with dramatic lighting and vibrant orange and blue reflections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjq7NYQ8Xb4v10o6Z0e68mwNZUoWiSIirsF9984ckz1SOpkIDbsPClntmXT_pKdR1CygogsZerNJVp2jJgoJn36xZ7YGAuGBMMltcKK11cyARaa1nYSiNXEoeh-5tb7nZvOVrmALmww7wnSzrRYRSfJPeqlSK-pp--QoIV5X2X9NDXM4RAOuMwRqU-d9oPfDDI4iriEpW3XxE7a4Ng1RRqPOeywd-deCovR0sBxRc-ET78CkVSUWfv8D-UpnNhR4scx3hLdsqVAs00"/>
+<div class="absolute bottom-6 left-6 z-20">
+<span class="bg-primary-container text-on-primary-fixed text-[10px] font-black px-2 py-1 rounded uppercase mb-2 inline-block">Hot Release</span>
+<h3 class="text-3xl font-black text-white leading-tight mb-2">Charizard ex<br/><span class="text-primary">Obsidian Flames</span></h3>
+<div class="flex items-center gap-4">
+<p class="text-slate-300 text-sm">Volume: 1.2k+ Terjual</p>
+<span class="text-green-400 font-bold flex items-center text-sm">
+<span class="material-symbols-outlined text-xs mr-1" data-icon="trending_up">trending_up</span> +12.4%
+                                </span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container rounded-2xl p-6 flex flex-col justify-center border-l-4 border-primary-container shadow-xl">
+<p class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-2">Editor's Pick</p>
+<h3 class="text-xl font-bold text-white mb-4">Mulai Investasi Trading Card Anda Hari Ini.</h3>
+<p class="text-slate-400 text-sm mb-6 leading-relaxed">Dapatkan akses ke data pasar real-time dan analisis tren harga tercanggih di Indonesia.</p>
+<button class="bg-surface-variant text-primary font-bold py-3 px-6 rounded-xl border border-primary/20 hover:bg-primary/10 transition-colors self-start">
+                            Panduan Koleksi
+                        </button>
+</div>
+</div>
+</section>
+<!-- Filters Bar -->
+<div class="flex flex-wrap gap-4 mb-8">
+<button class="bg-primary-container text-on-primary-fixed px-6 py-2 rounded-full text-sm font-bold shadow-lg shadow-primary-container/20">Semua</button>
+<button class="bg-surface-container text-slate-300 px-6 py-2 rounded-full text-sm font-medium hover:bg-surface-variant transition-colors border border-outline-variant/10">Pokemon</button>
+<button class="bg-surface-container text-slate-300 px-6 py-2 rounded-full text-sm font-medium hover:bg-surface-variant transition-colors border border-outline-variant/10">One Piece</button>
+<button class="bg-surface-container text-slate-300 px-6 py-2 rounded-full text-sm font-medium hover:bg-surface-variant transition-colors border border-outline-variant/10">Magic: The Gathering</button>
+<button class="bg-surface-container text-slate-300 px-6 py-2 rounded-full text-sm font-medium hover:bg-surface-variant transition-colors border border-outline-variant/10">Yu-Gi-Oh!</button>
+</div>
+<div class="flex flex-col lg:flex-row gap-8">
+<!-- Sidebar Filters -->
+<aside class="w-full lg:w-64 space-y-8">
+<div>
+<h4 class="text-white font-bold mb-4 flex items-center justify-between">
+                            Rentang Harga
+                            <span class="material-symbols-outlined text-slate-500 text-sm" data-icon="expand_more">expand_more</span>
+</h4>
+<div class="space-y-4">
+<input class="w-full accent-primary-container h-1 bg-surface-container-highest rounded-lg appearance-none cursor-pointer" type="range"/>
+<div class="flex justify-between text-xs text-slate-400 font-mono">
+<span>Rp 0</span>
+<span>Rp 50jt+</span>
+</div>
+</div>
+</div>
+<div>
+<h4 class="text-white font-bold mb-4">Kondisi</h4>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-5 h-5 rounded border-2 border-outline-variant group-hover:border-primary-container flex items-center justify-center transition-colors">
+<div class="w-2.5 h-2.5 bg-primary-container rounded-sm hidden group-aria-checked:block"></div>
+</div>
+<span class="text-sm text-slate-400 group-hover:text-white">MINT (10)</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-5 h-5 rounded border-2 border-primary-container flex items-center justify-center transition-colors bg-primary-container/10">
+<div class="w-2.5 h-2.5 bg-primary-container rounded-sm"></div>
+</div>
+<span class="text-sm text-white">Near Mint (NM)</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-5 h-5 rounded border-2 border-outline-variant group-hover:border-primary-container transition-colors"></div>
+<span class="text-sm text-slate-400 group-hover:text-white">Lightly Played (LP)</span>
+</label>
+</div>
+</div>
+<div>
+<h4 class="text-white font-bold mb-4">Rarity</h4>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-container-high text-[10px] px-3 py-1 rounded-md border border-outline-variant/30 text-tertiary-fixed-dim">Secret Rare</span>
+<span class="bg-surface-container-high text-[10px] px-3 py-1 rounded-md border border-outline-variant/30 text-primary">Ultra Rare</span>
+<span class="bg-surface-container-high text-[10px] px-3 py-1 rounded-md border border-outline-variant/30 text-secondary-fixed">Super Rare</span>
+<span class="bg-surface-container-high text-[10px] px-3 py-1 rounded-md border border-outline-variant/30 text-slate-400">Common</span>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant/10">
+<p class="text-xs text-slate-500 mb-2 italic">Ingin mencari set spesifik?</p>
+<button class="text-xs text-primary font-bold flex items-center gap-1">
+                            Gunakan Pencarian Pro <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</aside>
+<!-- Grid Catalog -->
+<div class="flex-1">
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Product Card 1 -->
+<div class="group bg-surface-container rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-primary-container/10 transition-all duration-300 relative">
+<div class="absolute top-3 right-3 z-20">
+<button class="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white hover:text-red-400 transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="h-64 overflow-hidden relative">
+<img alt="Pikachu Card" class="w-full h-full object-contain p-4 group-hover:scale-110 transition-transform duration-500" data-alt="Stunning holographic Pikachu illustrator card protected in a plastic slab with dramatic studio lighting and colorful bokeh" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVKsTQVrFHL0TYLqIqpuO7fTSlGdoCa8IMafxHkCqWmKUSpAgsXJz8ehM6EaCpfvGcmRoIk65ycoTCifV2ZB4kxsoDXUQ4WdVrsitKEj_KJNVB74MARtPLLtdi6TllQrphdGeEm2WG73hwm-2_o-EHSRSs51srLGXxB1mPkHyrj_6VX7E5Gd2McwE6RypX61HVGB_h93dwVDMm_7vzgO_7z2I9QRntpc-a8Ijqik8BzgvGIa2KkY-Ps6U-ryDe9tOU6e4iGzGvu-4P"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<p class="text-[10px] font-bold text-primary tracking-widest uppercase">Pokemon TCG</p>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed text-[9px] px-2 py-0.5 rounded font-black">MINT 10</span>
+</div>
+<h4 class="text-white font-bold text-lg mb-1 truncate">Pikachu VMAX</h4>
+<p class="text-slate-500 text-xs mb-4">Vivid Voltage • Secret Rare</p>
+<div class="flex items-center justify-between">
+<span class="text-primary-container font-black text-xl">Rp 2.450.000</span>
+<button class="bg-surface-variant p-2 rounded-lg hover:bg-primary-container hover:text-on-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group bg-surface-container rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-primary-container/10 transition-all duration-300 relative">
+<div class="absolute top-3 right-3 z-20">
+<button class="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white hover:text-red-400 transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="h-64 overflow-hidden relative">
+<img alt="One Piece Card" class="w-full h-full object-contain p-4 group-hover:scale-110 transition-transform duration-500" data-alt="Rare One Piece trading card featuring Luffy, displayed on a wooden surface with soft natural light highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiJIAPyXjEOXNJ_3qMPKFqrFBLVYzAWr80N-7vywYOeqqSEJG8IDN9W0GVEruFCQZeibMplaO-hb8Ea78NPExrvI-EhXRyP8eeW6pSpNnQxWQzANl-rxRpQhZ2gf_rOjI737BlOVYbFodRqmxbUKv3T6sFWiG_i_zYjE8sQL8nmHHe7CuEwTfGBfqn-JuttM6dgNqlS754OKffU1QYiAKlztM1zOu8qT4Qm6waPdm9s7Dj3qY8Lqy_lwJLdavn_38Hn8KlBLVUB12c"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<p class="text-[10px] font-bold text-secondary-fixed tracking-widest uppercase">One Piece Card Game</p>
+<span class="bg-surface-container-highest text-slate-300 text-[9px] px-2 py-0.5 rounded font-black">NM</span>
+</div>
+<h4 class="text-white font-bold text-lg mb-1 truncate">Monkey D. Luffy (Parallel)</h4>
+<p class="text-slate-500 text-xs mb-4">Romance Dawn • Super Rare</p>
+<div class="flex items-center justify-between">
+<span class="text-primary-container font-black text-xl">Rp 8.900.000</span>
+<button class="bg-surface-variant p-2 rounded-lg hover:bg-primary-container hover:text-on-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group bg-surface-container rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-primary-container/10 transition-all duration-300 relative">
+<div class="absolute top-3 right-3 z-20">
+<button class="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white hover:text-red-400 transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="h-64 overflow-hidden relative">
+<img alt="MTG Card" class="w-full h-full object-contain p-4 group-hover:scale-110 transition-transform duration-500" data-alt="Ancient Magic The Gathering card with intricate fantasy artwork, showing wear around edges, macro photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9SxakelaA5A6bv09z0zOlYZQT2wA2oOsc12u22JIbgPkNwKRAnmi4JkbS4ualifcBzn34KugWbnY66rdIw_-O-Ey4iQGdxz8xZcKX5moIGXDgYNtXjI9XWyf513ak5Y8xQ_bFNobUIO0wjm_ILCs5xsX3R5WTB1MLGUCq7if3GDsXS_-HpFdVUdQUPrlz41uYQflq5Qjc4mXyHT55LORtsga5h3UR-mj2p_FULVvFvn6dCCyaIPwVVYBNO3Q204WXH9pumomdJ7bB"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<p class="text-[10px] font-bold text-tertiary-fixed-dim tracking-widest uppercase">MTG</p>
+<span class="bg-secondary-fixed-dim text-on-secondary-fixed text-[9px] px-2 py-0.5 rounded font-black">LP</span>
+</div>
+<h4 class="text-white font-bold text-lg mb-1 truncate">Black Lotus (Proxy/Art)</h4>
+<p class="text-slate-500 text-xs mb-4">Vintage Collection • Mythic</p>
+<div class="flex items-center justify-between">
+<span class="text-primary-container font-black text-xl">Rp 1.200.000</span>
+<button class="bg-surface-variant p-2 rounded-lg hover:bg-primary-container hover:text-on-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group bg-surface-container rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-primary-container/10 transition-all duration-300 relative">
+<div class="absolute top-3 right-3 z-20">
+<button class="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white hover:text-red-400 transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="h-64 overflow-hidden relative">
+<img alt="Rare Pokemon Card" class="w-full h-full object-contain p-4 group-hover:scale-110 transition-transform duration-500" data-alt="Legendary bird Pokemon Zapdos card with electric yellow glow and sharp illustration lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeDjIcidb7s7IAecdZ1EF3Un9rrgXMxkcBYhEsFpsLCEnxtYTF2xU4hrTgTE5s8F2E2_1zW6gmifYaTRYpBrkA9GuEF9iUluVQxdbHqoNOdPPD9owfDRMnyQHNOgwc1Tq_e2W5zsEafs1J8zomLAHUoneHMrmkayNscvFPVNlW726sNG37gmGa_tScQZWM4hDP5zJfZciVtFGH-C9zdyPy6I6qMs-UHLYQ4rKJdpnnsk_iMOw0b9a5qClPv5oFE657GydimdHY8vYe"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<p class="text-[10px] font-bold text-primary tracking-widest uppercase">Pokemon TCG</p>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed text-[9px] px-2 py-0.5 rounded font-black">MINT 9</span>
+</div>
+<h4 class="text-white font-bold text-lg mb-1 truncate">Zapdos ex</h4>
+<p class="text-slate-500 text-xs mb-4">151 Special Set • Ultra Rare</p>
+<div class="flex items-center justify-between">
+<span class="text-primary-container font-black text-xl">Rp 3.150.000</span>
+<button class="bg-surface-variant p-2 rounded-lg hover:bg-primary-container hover:text-on-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="group bg-surface-container rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-primary-container/10 transition-all duration-300 relative">
+<div class="absolute top-3 right-3 z-20">
+<button class="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white hover:text-red-400 transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="h-64 overflow-hidden relative">
+<img alt="YuGiOh Card" class="w-full h-full object-contain p-4 group-hover:scale-110 transition-transform duration-500" data-alt="Dark Magician Yu-Gi-Oh card in professional grading case with purple and black aesthetic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJoxdCn0R2DoLCZ9jcaOXKxFHlwdxqzuGSAGefS7SHoKE1XEFcVU30wQWV1Zvwy4Y5Gf9VMPZVE08uqGVtroD86S8NbyIB9nhVSu9Gz8kptoZBF666GjIKb-8X0OaxsrcVVOH2q8br5Bigke24ZRuTXucrGJvlDSYXtxuaEIioFny2AUBg9lZhLQZbyP3rctbJC8KFzNa_n4ZD2Gz8Dy_bYqHIDuUvsclm81h3yv6BASlVcxfPzJiPNJ1QtGvRnpLwMCIarVQchCYT"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<p class="text-[10px] font-bold text-secondary-fixed-dim tracking-widest uppercase">Yu-Gi-Oh!</p>
+<span class="bg-surface-container-highest text-slate-300 text-[9px] px-2 py-0.5 rounded font-black">NM</span>
+</div>
+<h4 class="text-white font-bold text-lg mb-1 truncate">Blue-Eyes White Dragon</h4>
+<p class="text-slate-500 text-xs mb-4">Legendary Duelists • Ghost Rare</p>
+<div class="flex items-center justify-between">
+<span class="text-primary-container font-black text-xl">Rp 12.000.000</span>
+<button class="bg-surface-variant p-2 rounded-lg hover:bg-primary-container hover:text-on-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Add New Asset Placeholder -->
+<div class="border-2 border-dashed border-outline-variant/30 rounded-xl flex flex-col items-center justify-center p-8 group cursor-pointer hover:border-primary-container transition-colors">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl text-slate-500 group-hover:text-primary-container" data-icon="add">add</span>
+</div>
+<p class="text-slate-400 font-bold">Jual Kartu Anda</p>
+<p class="text-slate-500 text-[10px] text-center mt-2 px-4">Ubah koleksi Anda menjadi profit dalam hitungan menit.</p>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-12 flex justify-center items-center gap-2">
+<button class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-slate-500 hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-fixed font-bold">1</button>
+<button class="w-10 h-10 rounded-lg bg-surface-container text-slate-400 font-bold hover:text-white transition-colors">2</button>
+<button class="w-10 h-10 rounded-lg bg-surface-container text-slate-400 font-bold hover:text-white transition-colors">3</button>
+<span class="text-slate-600 px-2">...</span>
+<button class="w-10 h-10 rounded-lg bg-surface-container text-slate-400 font-bold hover:text-white transition-colors">24</button>
+<button class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-slate-500 hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom Navigation -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-[#0c141b]/95 backdrop-blur-xl z-50 border-t border-white/5">
+<div class="flex justify-around items-center h-16">
+<button class="flex flex-col items-center gap-1 text-primary-container">
+<span class="material-symbols-outlined" data-icon="storefront" style="font-variation-settings: 'FILL' 1;">storefront</span>
+<span class="text-[10px] font-bold">Explorer</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="text-[10px] font-medium">Wishlist</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+<span class="text-[10px] font-medium">Koleksi</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-medium">Profil</span>
+</button>
+</div>
+</nav>
+</body></html>

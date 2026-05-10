@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manajemen Order | The Collector’s Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#dbe3ed",
+                        "secondary": "#fff9ef",
+                        "tertiary-container": "#f1bfff",
+                        "background": "#0c141b",
+                        "secondary-fixed": "#ffe16d",
+                        "surface-container-lowest": "#070f16",
+                        "inverse-primary": "#006875",
+                        "surface-container-low": "#141c23",
+                        "primary-fixed": "#9cf0ff",
+                        "surface-container-high": "#232b32",
+                        "primary-fixed-dim": "#00daf3",
+                        "on-secondary-fixed": "#221b00",
+                        "error-container": "#93000a",
+                        "outline": "#849396",
+                        "tertiary-fixed-dim": "#edb1ff",
+                        "surface-tint": "#00daf3",
+                        "inverse-on-surface": "#293139",
+                        "primary": "#c3f5ff",
+                        "on-primary-container": "#00626e",
+                        "outline-variant": "#3b494c",
+                        "on-secondary-container": "#725f00",
+                        "on-secondary": "#3a3000",
+                        "surface-variant": "#2e363d",
+                        "on-background": "#dbe3ed",
+                        "tertiary": "#fde5ff",
+                        "surface-dim": "#0c141b",
+                        "on-secondary-fixed-variant": "#544600",
+                        "on-surface-variant": "#bac9cc",
+                        "surface-container": "#182028",
+                        "tertiary-fixed": "#f9d8ff",
+                        "on-primary-fixed": "#001f24",
+                        "primary-container": "#00e5ff",
+                        "on-primary": "#00363d",
+                        "secondary-fixed-dim": "#e9c400",
+                        "on-tertiary-container": "#8236a0",
+                        "on-tertiary-fixed": "#320046",
+                        "on-error": "#690005",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-highest": "#2e363d",
+                        "on-surface": "#dbe3ed",
+                        "on-tertiary-fixed-variant": "#6e208c",
+                        "error": "#ffb4ab",
+                        "secondary-container": "#ffdb3c",
+                        "surface-bright": "#323a42",
+                        "on-primary-fixed-variant": "#004f58",
+                        "surface": "#0c141b",
+                        "on-tertiary": "#520070"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #0c141b; color: #dbe3ed; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0c141b; }
+        ::-webkit-scrollbar-thumb { background: #232b32; border-radius: 10px; }
+    </style>
+</head>
+<body class="antialiased">
+<!-- TopNavBar -->
+<header class="bg-[#0c141b]/60 backdrop-blur-xl font-['Inter'] antialiased tracking-tight shadow-2xl shadow-cyan-900/10 docked full-width top-0 z-50 flex justify-between items-center px-8 h-20 w-full fixed border-b border-white/5">
+<div class="flex items-center gap-8">
+<h1 class="text-xl font-bold tracking-tighter text-[#c3f5ff] uppercase">The Collector’s Ledger</h1>
+<div class="hidden md:flex items-center bg-surface-container-lowest px-4 py-2 rounded-xl gap-3 w-80">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm text-on-surface w-full" placeholder="Cari pesanan..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-slate-400 hover:text-[#c3f5ff] transition-colors duration-300 scale-95 duration-200 ease-in-out">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-slate-400 hover:text-[#c3f5ff] transition-colors duration-300 scale-95 duration-200 ease-in-out">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-10 w-10 rounded-full bg-surface-container-high overflow-hidden border border-white/10">
+<img alt="Seller Profile Avatar" data-alt="Close-up portrait of a professional collector wearing high-end streetwear, sharp focus, studio lighting with cyan rim light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSRpcRWaRVjltl3ACBTZSz7p6QgKTcMEmonG40g2OMKO_KH3eEbeVexAObGuwe2ZBzZdIaYWTlLOMw2D6DGLlIFeTU6Txe3j1mWLD9ghRgym3h1U3xfI3CdDN_J4ncc3ejgCsM828ZMI_DEc925kB_4rAQ1JhwXBv3r-FvtVW5WcmNN8QTygrUQdo-9NaMvf3btCFIILUMil4vUvPq9_eM_cxtr3AZbI9d2kxHlmeoxf6ItFm2Jq6LRNiO9Wh0FYvqHr6J3iwlkhGH"/>
+</div>
+</div>
+</header>
+<div class="flex pt-20 h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex bg-[#0c141b] font-['Inter'] text-sm font-medium tracking-wide docked left-0 h-full w-64 bg-surface-container-low border-r border-white/5 flex flex-col h-full py-6 gap-2 shrink-0">
+<div class="px-6 mb-8">
+<h2 class="text-lg font-black text-[#c3f5ff]">The Vault</h2>
+<p class="text-[10px] uppercase tracking-widest text-outline">Pro Seller Suite</p>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-200 hover:bg-white/5 transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-200 hover:bg-white/5 transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+<span>Inventory</span>
+</a>
+<!-- Active Tab: Orders -->
+<a class="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-[#00e5ff]/10 to-transparent text-[#00e5ff] border-r-2 border-[#00e5ff] transition-all duration-200 rounded-l-xl" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+<span class="font-semibold">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-200 hover:bg-white/5 transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Pricing</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-200 hover:bg-white/5 transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-200 hover:bg-white/5 transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="style">style</span>
+<span>Collection</span>
+</a>
+</nav>
+<div class="mt-auto px-4 space-y-4">
+<button class="w-full py-3 bg-gradient-to-r from-[#c3f5ff] to-[#00e5ff] text-on-primary font-bold rounded-xl shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                    Add New Card
+                </button>
+<div class="pt-4 border-t border-white/5 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-slate-200 rounded-lg text-xs" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="help">help</span>
+                        Help Center
+                    </a>
+<a class="flex items-center gap-3 px-4 py-2 text-error hover:text-red-400 rounded-lg text-xs" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="logout">logout</span>
+                        Log Out
+                    </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto bg-background flex flex-col md:flex-row">
+<div class="flex-1 p-8">
+<!-- Header Section -->
+<div class="mb-10">
+<h2 class="text-3xl font-extrabold text-on-background tracking-tight mb-2">Manajemen Order</h2>
+<p class="text-outline text-sm">Kelola pesanan masuk, pantau pengiriman, dan pastikan kepuasan kolektor.</p>
+</div>
+<!-- Stats Summary -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
+<div class="bg-surface-container-low p-6 rounded-2xl relative overflow-hidden group transition-all duration-300 hover:bg-surface-container">
+<div class="relative z-10">
+<span class="text-outline text-xs font-bold uppercase tracking-widest mb-1 block">Pending Order</span>
+<div class="text-3xl font-bold text-primary tracking-tighter">24</div>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-8xl">pending_actions</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl relative overflow-hidden group transition-all duration-300 hover:bg-surface-container">
+<div class="relative z-10">
+<span class="text-outline text-xs font-bold uppercase tracking-widest mb-1 block">Sedang Dikirim</span>
+<div class="text-3xl font-bold text-secondary-fixed tracking-tighter">18</div>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-8xl">local_shipping</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl relative overflow-hidden group transition-all duration-300 hover:bg-surface-container">
+<div class="relative z-10">
+<span class="text-outline text-xs font-bold uppercase tracking-widest mb-1 block">Total Selesai</span>
+<div class="text-3xl font-bold text-tertiary-fixed tracking-tighter">1,204</div>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-8xl">verified</span>
+</div>
+</div>
+</div>
+<!-- Order List -->
+<div class="bg-surface-container rounded-2xl p-2">
+<div class="flex items-center justify-between px-6 py-4 border-b border-white/5">
+<h3 class="font-bold text-on-background">Daftar Pesanan Terbaru</h3>
+<div class="flex gap-2">
+<button class="bg-surface-container-high px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:text-on-surface transition-colors">Semua</button>
+<button class="px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:text-on-surface transition-colors">Pending</button>
+<button class="px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:text-on-surface transition-colors">Dikirim</button>
+</div>
+</div>
+<div class="divide-y divide-white/5">
+<!-- Order Item 1 -->
+<div class="p-6 flex flex-col lg:flex-row items-start lg:items-center gap-6 bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex gap-4 flex-1">
+<div class="w-16 h-20 bg-surface-container-lowest rounded-lg overflow-hidden shrink-0">
+<img alt="TCG Card Thumbnail" class="w-full h-full object-cover" data-alt="Holographic Charizard Pokemon card inside a professional acrylic grading case, shiny reflective surface, dark moody background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbtDcQOIOQfcCilbdm4nGnAEY9CuFs8tTPJb30aVZdkbgM9_PC-VInpUwEdfDiY6U7mELT8GNpWuIBhP6gBV9k5CZuTd_0Xg-TZahVDXs6-IOJJjQ0hNU5VgfKnYh5KwB_otl8vJhvhZhr-awyfLbWGpewIjtZ0tJESqpT98qoRjOAwZ5mM-kotlw4NPoT_ypbf0mhGLcYwt0oXfGDrDsA4tgQ1BiLl5GPO89PjeMQ0c1zfM0Aru0R__qrsqzpSVIts3Wr-Kvbo6yK"/>
+</div>
+<div>
+<h4 class="font-bold text-on-background text-lg leading-tight mb-1 group-hover:text-primary transition-colors">Charizard GX - Hidden Fates</h4>
+<p class="text-xs text-outline mb-2 uppercase tracking-wide font-medium">Order ID: #TCL-99201</p>
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-0.5 bg-yellow-500/10 text-yellow-500 text-[10px] font-black uppercase rounded border border-yellow-500/20">Pending</span>
+<span class="text-xs text-outline-variant">•</span>
+<span class="text-xs text-outline">Dipesan oleh <span class="text-on-surface font-semibold">Andi Wijaya</span></span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-start lg:items-end gap-1 shrink-0">
+<div class="text-xl font-bold text-[#c3f5ff] tracking-tight">Rp 8.500.000</div>
+<div class="text-[10px] text-outline uppercase tracking-tighter">12 Okt 2023, 14:30</div>
+</div>
+<div class="shrink-0">
+<button class="p-3 bg-surface-container-lowest rounded-xl hover:bg-primary/10 hover:text-primary transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Order Item 2 (Active/Selected State Simulation) -->
+<div class="p-6 flex flex-col lg:flex-row items-start lg:items-center gap-6 bg-primary/5 border-l-4 border-primary transition-colors cursor-pointer group">
+<div class="flex gap-4 flex-1">
+<div class="w-16 h-20 bg-surface-container-lowest rounded-lg overflow-hidden shrink-0">
+<img alt="TCG Card Thumbnail" class="w-full h-full object-cover" data-alt="Rare Black Lotus Magic the Gathering card in a protective sleeve on a dark slate background, high contrast, elegant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbtDcQOIOQfcCilbdm4nGnAEY9CuFs8tTPJb30aVZdkbgM9_PC-VInpUwEdfDiY6U7mELT8GNpWuIBhP6gBV9k5CZuTd_0Xg-TZahVDXs6-IOJJjQ0hNU5VgfKnYh5KwB_otl8vJhvhZhr-awyfLbWGpewIjtZ0tJESqpT98qoRjOAwZ5mM-kotlw4NPoT_ypbf0mhGLcYwt0oXfGDrDsA4tgQ1BiLl5GPO89PjeMQ0c1zfM0Aru0R__qrsqzpSVIts3Wr-Kvbo6yK"/>
+</div>
+<div>
+<h4 class="font-bold text-on-background text-lg leading-tight mb-1">Black Lotus - Limited Edition</h4>
+<p class="text-xs text-outline mb-2 uppercase tracking-wide font-medium">Order ID: #TCL-99188</p>
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-0.5 bg-cyan-500/10 text-cyan-500 text-[10px] font-black uppercase rounded border border-cyan-500/20">Dikirim</span>
+<span class="text-xs text-outline-variant">•</span>
+<span class="text-xs text-outline">Dipesan oleh <span class="text-on-surface font-semibold">Siska Putri</span></span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-start lg:items-end gap-1 shrink-0">
+<div class="text-xl font-bold text-[#c3f5ff] tracking-tight">Rp 42.000.000</div>
+<div class="text-[10px] text-outline uppercase tracking-tighter">11 Okt 2023, 09:15</div>
+</div>
+<div class="shrink-0">
+<button class="p-3 bg-primary/20 text-primary rounded-xl">
+<span class="material-symbols-outlined">local_shipping</span>
+</button>
+</div>
+</div>
+<!-- Order Item 3 -->
+<div class="p-6 flex flex-col lg:flex-row items-start lg:items-center gap-6 bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex gap-4 flex-1">
+<div class="w-16 h-20 bg-surface-container-lowest rounded-lg overflow-hidden shrink-0">
+<img alt="TCG Card Thumbnail" class="w-full h-full object-cover" data-alt="Blue-Eyes White Dragon Yu-Gi-Oh card, original set, high quality grading label, dramatic lighting on silver foil" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbtDcQOIOQfcCilbdm4nGnAEY9CuFs8tTPJb30aVZdkbgM9_PC-VInpUwEdfDiY6U7mELT8GNpWuIBhP6gBV9k5CZuTd_0Xg-TZahVDXs6-IOJJjQ0hNU5VgfKnYh5KwB_otl8vJhvhZhr-awyfLbWGpewIjtZ0tJESqpT98qoRjOAwZ5mM-kotlw4NPoT_ypbf0mhGLcYwt0oXfGDrDsA4tgQ1BiLl5GPO89PjeMQ0c1zfM0Aru0R__qrsqzpSVIts3Wr-Kvbo6yK"/>
+</div>
+<div>
+<h4 class="font-bold text-on-background text-lg leading-tight mb-1 group-hover:text-primary transition-colors">Blue-Eyes White Dragon</h4>
+<p class="text-xs text-outline mb-2 uppercase tracking-wide font-medium">Order ID: #TCL-99150</p>
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-0.5 bg-green-500/10 text-green-500 text-[10px] font-black uppercase rounded border border-green-500/20">Selesai</span>
+<span class="text-xs text-outline-variant">•</span>
+<span class="text-xs text-outline">Dipesan oleh <span class="text-on-surface font-semibold">Budi Santoso</span></span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-start lg:items-end gap-1 shrink-0">
+<div class="text-xl font-bold text-[#c3f5ff] tracking-tight">Rp 12.250.000</div>
+<div class="text-[10px] text-outline uppercase tracking-tighter">10 Okt 2023, 18:22</div>
+</div>
+<div class="shrink-0">
+<button class="p-3 bg-surface-container-lowest rounded-xl hover:bg-primary/10 hover:text-primary transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Detail Sidebar (Order Details) -->
+<aside class="w-full md:w-96 bg-surface-container-low border-l border-white/5 flex flex-col shrink-0 p-8">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-xl font-black text-on-background tracking-tight">Detail Pesanan</h3>
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined text-outline">close</span>
+</button>
+</div>
+<div class="space-y-8 overflow-y-auto pr-2">
+<!-- Status Section -->
+<div class="bg-surface-container p-5 rounded-2xl border border-primary/10">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+<div>
+<div class="text-xs font-bold text-outline uppercase tracking-widest">Status Terkini</div>
+<div class="text-on-background font-bold">Sedang Dikirim</div>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-start gap-4">
+<div class="mt-1 w-2 h-2 rounded-full bg-primary shrink-0 ring-4 ring-primary/20"></div>
+<div>
+<div class="text-xs font-bold text-on-background">Paket telah diserahkan ke kurir</div>
+<div class="text-[10px] text-outline">12 Okt 2023 - 11:20</div>
+</div>
+</div>
+<div class="flex items-start gap-4 opacity-40">
+<div class="mt-1 w-2 h-2 rounded-full bg-outline shrink-0"></div>
+<div>
+<div class="text-xs font-bold text-on-background">Menunggu pengambilan kurir</div>
+<div class="text-[10px] text-outline">11 Okt 2023 - 15:45</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Items Detail -->
+<div>
+<h4 class="text-xs font-black text-outline uppercase tracking-widest mb-4">Item Pembelian</h4>
+<div class="flex items-center gap-4 mb-4">
+<div class="w-14 h-14 bg-surface-container rounded-lg overflow-hidden border border-white/5">
+<img alt="Item Image" class="w-full h-full object-cover" data-alt="Close up of a rare trading card, dark background, cinematic focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbtDcQOIOQfcCilbdm4nGnAEY9CuFs8tTPJb30aVZdkbgM9_PC-VInpUwEdfDiY6U7mELT8GNpWuIBhP6gBV9k5CZuTd_0Xg-TZahVDXs6-IOJJjQ0hNU5VgfKnYh5KwB_otl8vJhvhZhr-awyfLbWGpewIjtZ0tJESqpT98qoRjOAwZ5mM-kotlw4NPoT_ypbf0mhGLcYwt0oXfGDrDsA4tgQ1BiLl5GPO89PjeMQ0c1zfM0Aru0R__qrsqzpSVIts3Wr-Kvbo6yK"/>
+</div>
+<div class="flex-1">
+<div class="text-sm font-bold text-on-background">Black Lotus - Limited</div>
+<div class="text-xs text-outline">Kondisi: Mint 10 (Graded)</div>
+</div>
+<div class="text-sm font-bold text-primary">x1</div>
+</div>
+</div>
+<!-- Shipping Address -->
+<div>
+<h4 class="text-xs font-black text-outline uppercase tracking-widest mb-4">Alamat Pengiriman</h4>
+<div class="bg-surface-container-lowest p-4 rounded-xl">
+<div class="text-sm font-bold text-on-background mb-1">Siska Putri</div>
+<div class="text-xs text-outline leading-relaxed">
+                                Jl. Kemang Raya No. 12, Apartemen Kemang Mansion, Tower A Lt. 22. Jakarta Selatan, 12730.
+                            </div>
+<div class="mt-3 flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-sm">phone</span>
+<span class="text-xs font-medium">+62 812-9833-XXXX</span>
+</div>
+</div>
+</div>
+<!-- Summary -->
+<div class="border-t border-white/5 pt-6 space-y-3">
+<div class="flex justify-between text-xs text-outline">
+<span>Subtotal</span>
+<span>Rp 41.950.000</span>
+</div>
+<div class="flex justify-between text-xs text-outline">
+<span>Biaya Pengiriman</span>
+<span>Rp 50.000</span>
+</div>
+<div class="flex justify-between text-lg font-black text-on-background pt-2">
+<span>Total Harga</span>
+<span class="text-primary">Rp 42.000.000</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="pt-6 space-y-3">
+<button class="w-full py-3 bg-primary text-on-primary font-bold rounded-xl hover:scale-105 transition-transform">
+                            Lacak Pesanan
+                        </button>
+<button class="w-full py-3 bg-surface-container-highest text-on-surface font-bold rounded-xl hover:bg-surface-variant transition-colors">
+                            Cetak Invoice
+                        </button>
+</div>
+</div>
+</aside>
+</main>
+</div>
+</body></html>
