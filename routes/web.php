@@ -42,6 +42,7 @@ Route::post('/payments/notification', [App\Http\Controllers\PaymentController::c
 Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [CardController::class, 'dashboardIndex'])->name('dashboard');
     Route::get('/inventory', [CardController::class, 'inventoryIndex'])->name('inventory');
+    Route::get('/orders', [OrderController::class, 'adminIndex'])->name('orders');
     Route::post('/cards', [CardController::class, 'store'])->name('cards.store');
     Route::post('/cards/{id}', [CardController::class, 'update'])->name('cards.update');
     Route::delete('/cards/{id}', [CardController::class, 'destroy'])->name('cards.destroy');

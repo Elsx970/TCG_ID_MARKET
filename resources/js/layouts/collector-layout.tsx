@@ -1,5 +1,6 @@
 import React, { PropsWithChildren, useState } from 'react';
 import { Link, router, usePage } from '@inertiajs/react';
+import { toast } from 'sonner';
 
 export default function CollectorLayout({ children }: PropsWithChildren) {
     const { url, props } = usePage();
@@ -22,16 +23,8 @@ export default function CollectorLayout({ children }: PropsWithChildren) {
                         </div>
                         TCG ID
                     </div>
-                    <div className="hidden md:flex items-center space-x-8">
-                        <Link href="/buyer/marketplace" className={`text-sm font-bold uppercase tracking-widest transition-colors ${isActive('/buyer/marketplace') ? 'text-[#00e5ff]' : 'text-slate-400 hover:text-white'}`}>Marketplace</Link>
-                        <Link href="/buyer/dashboard" className={`text-sm font-bold uppercase tracking-widest transition-colors ${isActive('/buyer/dashboard') ? 'text-[#00e5ff]' : 'text-slate-400 hover:text-white'}`}>Portofolio</Link>
-                        <Link href="/buyer/marketplace" className={`text-sm font-bold uppercase tracking-widest transition-colors ${isActive('/buyer/marketplace') && !url.includes('/product/') ? 'text-[#00e5ff]' : 'text-slate-400 hover:text-white'}`}>Komunitas</Link>
-                    </div>
+
                     <div className="flex items-center space-x-4">
-                        <button className="p-2 text-slate-400 hover:text-white hover:bg-white/5 transition-all rounded-full">
-                            <span className="material-symbols-outlined">search</span>
-                        </button>
-                        
                         {isAdmin && (
                             <Link href="/admin/dashboard" className="hidden lg:flex items-center gap-2 px-3 py-1.5 bg-[#00e5ff]/10 border border-[#00e5ff]/30 rounded-full text-[#00e5ff] hover:bg-[#00e5ff]/20 transition-all">
                                 <span className="material-symbols-outlined text-sm">admin_panel_settings</span>
@@ -202,10 +195,6 @@ export default function CollectorLayout({ children }: PropsWithChildren) {
                 
                 <div className="mt-auto p-4 flex flex-col gap-2">
                     <div className="h-px bg-white/10 my-2"></div>
-                    <Link href="/account/address" className="text-slate-500 px-6 py-3 hover:text-slate-200 hover:bg-white/5 transition-all flex items-center gap-3">
-                        <span className="material-symbols-outlined">help_outline</span>
-                        <span className="font-semibold text-sm">Support</span>
-                    </Link>
                     {user && (
                         <button onClick={() => router.post('/logout')} className="w-full text-red-400 px-6 py-3 hover:text-red-300 hover:bg-red-500/10 rounded-lg transition-all flex items-center gap-3">
                             <span className="material-symbols-outlined">logout</span>

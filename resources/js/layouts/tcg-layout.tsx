@@ -1,5 +1,6 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import React, { PropsWithChildren, useState } from 'react';
+import { toast } from 'sonner';
 
 export default function TcgLayout({ children }: PropsWithChildren) {
     const { url } = usePage();
@@ -47,14 +48,14 @@ export default function TcgLayout({ children }: PropsWithChildren) {
                         Inventory
                     </Link>
                     <Link 
-                        href="/orders" 
+                        href="/admin/orders" 
                         className={`flex items-center gap-3 px-4 py-3 transition-all duration-300 font-['Inter'] text-sm font-medium tracking-wide rounded-lg ${
-                            isActive('/orders') 
+                            isActive('/admin/orders') 
                             ? 'bg-gradient-to-r from-[#00e5ff]/10 to-transparent text-[#00e5ff] border-r-2 border-[#00e5ff]' 
                             : 'text-slate-500 hover:text-slate-200 hover:bg-white/5'
                         }`}
                     >
-                        <span className="material-symbols-outlined" style={{ fontVariationSettings: isActive('/orders') ? "'FILL' 1" : "" }}>shopping_cart</span>
+                        <span className="material-symbols-outlined" style={{ fontVariationSettings: isActive('/admin/orders') ? "'FILL' 1" : "" }}>shopping_cart</span>
                         Orders
                     </Link>
                     <Link 
@@ -94,22 +95,10 @@ export default function TcgLayout({ children }: PropsWithChildren) {
                 {/* TopNavBar Shell */}
                 <header className="flex justify-between items-center px-4 md:px-8 h-20 fixed top-0 right-0 left-0 md:left-64 border-b border-white/5 bg-[#0c141b]/60 backdrop-blur-xl z-40">
                     <div className="flex items-center gap-8">
-                        <div className="hidden lg:flex relative">
-                            <input 
-                                type="text" 
-                                className="bg-white/5 border-none rounded-full px-6 py-2 w-80 text-sm focus:ring-1 focus:ring-[#00e5ff] text-white" 
-                                placeholder="Cari kartu, order, atau SKU..." 
-                            />
-                            <span className="material-symbols-outlined absolute right-4 top-2 text-slate-500 text-lg">search</span>
-                        </div>
                     </div>
                     
                     <div className="flex items-center gap-6">
                         <div className="flex gap-4 pr-6 border-r border-white/10">
-                            <button className="text-slate-400 hover:text-[#00e5ff] transition-colors duration-300 relative">
-                                <span className="material-symbols-outlined text-xl">notifications</span>
-                                <span className="absolute top-0 right-0 w-2 h-2 bg-blue-500 rounded-full border-2 border-[#0c141b]"></span>
-                            </button>
                             <Link href="/account/address" className="text-slate-400 hover:text-[#00e5ff] transition-colors duration-300">
                                 <span className="material-symbols-outlined text-xl">settings</span>
                             </Link>
@@ -195,8 +184,8 @@ export default function TcgLayout({ children }: PropsWithChildren) {
                         <span className="material-symbols-outlined">add</span>
                     </Link>
                 </div>
-                <Link href="/orders" className={`flex flex-col items-center gap-1 ${isActive('/orders') ? 'text-[#00e5ff]' : 'text-slate-500'}`}>
-                    <span className="material-symbols-outlined" style={{ fontVariationSettings: isActive('/orders') ? "'FILL' 1" : "" }}>shopping_cart</span>
+                <Link href="/admin/orders" className={`flex flex-col items-center gap-1 ${isActive('/admin/orders') ? 'text-[#00e5ff]' : 'text-slate-500'}`}>
+                    <span className="material-symbols-outlined" style={{ fontVariationSettings: isActive('/admin/orders') ? "'FILL' 1" : "" }}>shopping_cart</span>
                     <span className="text-[10px] font-bold">Orders</span>
                 </Link>
             </nav>

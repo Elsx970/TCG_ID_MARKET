@@ -4,10 +4,10 @@ import { toast } from 'sonner';
 import TcgLayout from '../layouts/tcg-layout';
 import CollectorLayout from '../layouts/collector-layout';
 
-export default function Orders({ orders = [], stats = { pending: 0, processing: 0, shipped: 0, completed: 0 } }: any) {
+export default function Orders({ orders = [], stats = { pending: 0, processing: 0, shipped: 0, completed: 0 }, layout = 'buyer' }: any) {
     const { props } = usePage();
     const auth: any = props.auth;
-    const isAdmin = auth?.user?.is_admin;
+    const isAdmin = layout === 'admin';
 
     // Tentukan layout berdasarkan role
     const Layout = isAdmin ? TcgLayout : CollectorLayout;
